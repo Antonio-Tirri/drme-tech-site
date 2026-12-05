@@ -1,4 +1,4 @@
-// Schermata d'ingresso: il logo drommer electronics si accende pixel per pixel, le piste del circuito
+// Schermata d'ingresso: il logo drme tech si accende pixel per pixel, le piste del circuito
 // lo raggiungono dai bordi, e un clic (o Invio / Spazio / Esc) porta nel sito.
 // - Appare una volta per sessione del browser (sessionStorage), su qualunque pagina si arrivi.
 // - Senza JavaScript non appare: il contenuto del sito è sempre nell'HTML.

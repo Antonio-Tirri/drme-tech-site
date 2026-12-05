@@ -1,4 +1,4 @@
-// Geometria del logo drommer electronics (stessa del file vettoriale), condivisa da banner e schermata d'ingresso.
+// Geometria del logo drme tech (stessa del file vettoriale), condivisa da banner e schermata d'ingresso.
 // DRME_LOGO.cells() → { cells, w, h } in unità del logo; DRME_LOGO.shape(ctx, cella) disegna una cella.
 window.DRME_LOGO = (() => {
   // Carattere a pixel del logo (7 righe; righe 0-1 aste, 2-6 minuscole).
@@ -14,11 +14,12 @@ window.DRME_LOGO = (() => {
     n: ["....", "....", "####", "#..#", "#..#", "#..#", "#..#"],
     i: ["#", ".", "#", "#", "#", "#", "#"],
     s: ["....", "....", "####", "#...", "####", "...#", "####"],
+    h: ["#...", "#...", "####", "#..#", "#..#", "#..#", "#..#"],
   };
   // ---- Logo intero: geometria (stessa del file vettoriale) e animazione "LED che si accendono" ----
   const LS = 0.68, LSD = 0.84, LDS = 1.3, LR = 0.2;
   const DGL = ["...#", "...#", "####", "#..#", "#..#", "####"];
-  function wordCells(text, u, bigD) {
+  function wordCells(text, u, bigD, track = 0) {
     const base = 2 * u + (u - u * LS), out = [];
     let x = 0, prev = null, n = 0;
     [...text].forEach((ch, k) => {
@@ -28,7 +29,7 @@ window.DRME_LOGO = (() => {
       if (prev !== null) {
         let gap = base * (1 - LR);
         if (n === 1 && text[0] === "d" && bigD) gap += u * 0.35 * (LDS - 1) * 5 * (1 - LR);
-        x = prev + gap - eo;
+        x = prev + gap + track - eo;
       }
       const on = (gx, gy) => gl[gy] && gl[gy][gx] === "#";
       gl.forEach((row, gy) => [...row].forEach((c, gx) => {
@@ -53,10 +54,18 @@ window.DRME_LOGO = (() => {
     return { x0, y0, w: Math.max(...cs.map((c) => c.x + c.s)) - x0, h: Math.max(...cs.map((c) => c.y + c.s)) - y0 };
   };
 
+  // Riga 1: nome con la "d" grande blu; riga 2: sottotitolo largo quanto la riga 1.
+  const TOP = "drme", SUB = "tech";
   function cells() {
-    const top = wordCells("drommer", 1, true), bt = bounds(top);
-    const el1 = wordCells("electronics", 1, false), k = bt.w / bounds(el1).w;
-    const el = wordCells("electronics", k, false), be = bounds(el);
+    const top = wordCells(TOP, 1, true), bt = bounds(top);
+    // Sottotitolo: celle al 77% di quelle del nome (come nel logo originale) e spaziatura
+    // tra le lettere allargata finché la riga è larga quanto il nome; se è più largo, si riduce.
+    const SUBK = 0.7745, gaps = SUB.replace(/ /g, "").length - 1;
+    const el1 = wordCells(SUB, SUBK, false), w1 = bounds(el1).w;
+    const el = w1 >= bt.w
+      ? wordCells(SUB, SUBK * bt.w / w1, false)
+      : wordCells(SUB, SUBK, false, (bt.w - w1) / gaps);
+    const be = bounds(el);
     const all = [
       ...top.map((c) => ({ ...c, x: c.x - bt.x0, y: c.y - bt.y0 })),
       ...el.map((c) => ({ ...c, x: c.x - be.x0, y: c.y - be.y0 + bt.h + 1.6 })),

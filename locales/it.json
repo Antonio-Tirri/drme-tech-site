@@ -3,7 +3,7 @@
     "lang": "it",
     "locale": "it_IT",
     "siteName": "drme.tech",
-    "brand": "drommer electronics",
+    "brand": "drme tech",
     "tagline": "Elettronica su misura per veicoli unici",
     "description": "Progettazione elettronica, firmware e cablaggi per coachbuilding, prototipi e piccole serie.",
     "keywords": "elettronica automotive, coachbuilding, prototipi, firmware STM32, PCB, cablaggi, CAN, LIN, illuminazione LED, Torino",
@@ -214,6 +214,6 @@
   "splash": {
     "click": "Clicca per entrare",
     "tap": "Tocca per entrare",
-    "label": "Entra nel sito drommer electronics"
+    "label": "Entra nel sito drme tech"
   }
 }
