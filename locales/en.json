@@ -3,7 +3,7 @@
     "lang": "en",
     "locale": "en_GB",
     "siteName": "drme.tech",
-    "brand": "drommer electronics",
+    "brand": "drme tech",
     "tagline": "Custom electronics for one-of-a-kind vehicles",
     "description": "Electronic design, firmware and wiring harnesses for coachbuilding, prototypes and small series.",
     "keywords": "automotive electronics, coachbuilding, prototypes, STM32 firmware, PCB, wiring harness, CAN, LIN, LED lighting, Turin",
@@ -214,6 +214,6 @@
   "splash": {
     "click": "Click to enter",
     "tap": "Tap to enter",
-    "label": "Enter the drommer electronics website"
+    "label": "Enter the drme tech website"
   }
 }
