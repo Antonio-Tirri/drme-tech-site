@@ -17,7 +17,8 @@
     "home": "Home",
     "servizi": "Services",
     "metodo": "How we work",
-    "contatti": "Contact"
+    "contatti": "Contact",
+    "gioco": "Game"
   },
   "home": {
     "title": "Custom electronics for one-of-a-kind vehicles",
@@ -207,6 +208,50 @@
       "subject": "New project",
       "title": "Write to us in a minute"
     }
+  },
+  "gioco": {
+    "title": "Light the LED",
+    "description": "A small electronics game: flip the right switches and light the LED through AND, OR, XOR and NOT logic gates.",
+    "lead": "One circuit, a few logic gates, an LED that's off. Flip the right switches and light it in as few moves as possible.",
+    "level": "Level {n}",
+    "moves": "Moves: {n}",
+    "best": "Minimum: {n}",
+    "switchLabel": "Switch {name}: {state}",
+    "on": "on",
+    "off": "off",
+    "ledOff": "LED off",
+    "ledOn": "LED on!",
+    "solvedPerfect": "Perfect: solved in the minimum number of moves.",
+    "solved": "Solved in {n} moves. The minimum was {m}.",
+    "next": "Next level",
+    "reset": "Restart level",
+    "circuitAlt": "Circuit diagram for level {n}",
+    "rulesTitle": "How the gates work",
+    "rulesText": "Each switch sends 1 (on) or 0 (off). The gates combine the signals and the result reaches the LED. Blue traces carry a 1.",
+    "gates": [
+      {
+        "name": "AND",
+        "text": "Outputs 1 only if every input is 1."
+      },
+      {
+        "name": "OR",
+        "text": "Outputs 1 if at least one input is 1."
+      },
+      {
+        "name": "XOR",
+        "text": "Outputs 1 if the inputs differ."
+      },
+      {
+        "name": "NOT",
+        "text": "Inverts the signal: 1 becomes 0 and 0 becomes 1."
+      },
+      {
+        "name": "NAND / NOR",
+        "text": "Like AND and OR, with the output inverted."
+      }
+    ],
+    "outro": "In our projects the same logic runs in ECU firmware: commands, interlocks and safety checks.",
+    "cta": "Let's talk about your project"
   },
   "footer": {
     "copy": "© 2026 drme.tech · Custom electronics for one-of-a-kind vehicles"

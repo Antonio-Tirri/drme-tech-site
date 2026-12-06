@@ -190,6 +190,42 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 /* Scia del cursore */
 .trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
+/* Gioco "Accendi il LED" */
+.game { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 3vw, 28px); }
+.game-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+.game-level { font-weight: 700; font-size: 18px; margin-right: auto; }
+.game-stat { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.game-board { margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px; }
+.game-svg { display: block; width: 100%; height: auto; max-height: 380px; font-family: var(--font); }
+.game-svg .gw { fill: none; stroke: var(--wire-off); stroke-width: 3; stroke-linejoin: round; }
+.game-svg .gw.on { stroke: var(--blue); filter: drop-shadow(0 0 4px var(--led-glow)); }
+.game-svg .gin { cursor: pointer; }
+.game-svg .gin circle { fill: var(--bg-alt); stroke: var(--wire-off); stroke-width: 3; }
+.game-svg .gin.on circle { fill: var(--blue); stroke: var(--blue); }
+.game-svg .gin text { fill: var(--ink); font-size: 17px; font-weight: 700; }
+.game-svg .ggate rect, .game-svg .gnot path, .game-svg .gnot circle { fill: var(--bg-alt); stroke: var(--car-line); stroke-width: 2; }
+.game-svg .ggate.on rect, .game-svg .gnot.on path, .game-svg .gnot.on circle { stroke: var(--blue); }
+.game-svg .ggate text { fill: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+.game-svg .ggate.on text { fill: var(--blue-text); }
+.game-svg .gled circle { fill: var(--led-off); stroke: var(--car-line); stroke-width: 2; }
+.game-svg .gled .gled-halo { fill: none; stroke: none; }
+.game-svg .gled.on circle { fill: var(--led-on-blue-lit); stroke: var(--blue); }
+.game-svg .gled.on .gled-halo { fill: var(--led-glow); stroke: none; filter: blur(6px); }
+.game-switches { display: flex; flex-wrap: wrap; gap: 10px; }
+.game-sw { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 600; color: var(--ink); background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; min-width: 0; }
+.game-sw:hover:not(:disabled) { border-color: var(--blue); }
+.game-sw:disabled { cursor: default; opacity: .75; }
+.game-sw-track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--wire-off); flex: none; }
+.game-sw-track span { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); }
+.game-sw[aria-pressed="true"] .game-sw-track { background: var(--blue); }
+.game-sw[aria-pressed="true"] .game-sw-track span { left: 19px; background: var(--on-night); }
+.game-sw-val { font-variant-numeric: tabular-nums; color: var(--muted); width: 1ch; }
+.game-msg { min-height: 1.65em; margin: 16px 0 0; font-weight: 600; color: var(--muted); }
+.game.lit .game-msg { color: var(--blue-text); }
+.game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.game-next { border: 0; cursor: pointer; font-family: inherit; }
+.game-next[hidden] { display: none; }
+
 @media (max-width: 860px) {
   .blocks { flex-direction: column; gap: 18px; }
   .block + .block::before { left: 28px; top: -19px; width: 2px; height: 18px; }
@@ -209,6 +245,9 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 @media (max-width: 640px) {
   .svc { grid-template-columns: minmax(0, 1fr); }
   .brand img { height: 44px; }
+  /* Cinque voci di menu: più strette per stare su una riga anche sui telefoni comuni. */
+  nav { gap: 0; }
+  nav a { padding-inline: 9px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -220,6 +259,7 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   .ingresso-hint { transition: opacity .8s ease; }
   .ingresso.ready .ingresso-hint { animation: blink 1.8s ease-in-out 1s infinite; }
   .ingresso { transition: opacity .7s ease, transform .7s ease; }
+  .game-svg .gw, .game-svg circle, .game-svg rect, .game-svg path, .game-sw-track, .game-sw-track span { transition: stroke .25s ease, fill .25s ease, background-color .2s ease, left .15s ease; }
   .ingresso.out { transform: scale(1.12); }
 }
 @keyframes flow { to { stroke-dashoffset: -32; } }

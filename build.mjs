@@ -17,6 +17,7 @@ const PAGES = [
   { key: "home", slug: "" },
   { key: "servizi", slug: "servizi" },
   { key: "metodo", slug: "metodo" },
+  { key: "gioco", slug: "gioco" },
   { key: "contatti", slug: "contatti" },
 ];
 
