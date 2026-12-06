@@ -17,7 +17,8 @@
     "home": "Home",
     "servizi": "Servizi",
     "metodo": "Come lavoriamo",
-    "contatti": "Contatti"
+    "contatti": "Contatti",
+    "gioco": "Gioco"
   },
   "home": {
     "title": "Elettronica su misura per veicoli unici",
@@ -207,6 +208,50 @@
       "subject": "Nuovo progetto",
       "title": "Scrivici in un minuto"
     }
+  },
+  "gioco": {
+    "title": "Accendi il LED",
+    "description": "Un piccolo gioco di elettronica: azzecca gli interruttori giusti e accendi il LED attraverso porte logiche AND, OR, XOR e NOT.",
+    "lead": "Un circuito, qualche porta logica, un LED spento. Azzecca gli interruttori giusti e accendilo con meno mosse possibile.",
+    "level": "Livello {n}",
+    "moves": "Mosse: {n}",
+    "best": "Minimo: {n}",
+    "switchLabel": "Interruttore {name}: {state}",
+    "on": "acceso",
+    "off": "spento",
+    "ledOff": "LED spento",
+    "ledOn": "LED acceso!",
+    "solvedPerfect": "Perfetto: risolto con il minimo delle mosse.",
+    "solved": "Risolto in {n} mosse. Il minimo era {m}.",
+    "next": "Livello successivo",
+    "reset": "Ricomincia il livello",
+    "circuitAlt": "Schema del circuito del livello {n}",
+    "rulesTitle": "Come funzionano le porte",
+    "rulesText": "Ogni interruttore manda 1 (acceso) o 0 (spento). Le porte combinano i segnali e il risultato arriva al LED. Le piste blu portano 1.",
+    "gates": [
+      {
+        "name": "AND",
+        "text": "Dà 1 solo se tutti gli ingressi sono 1."
+      },
+      {
+        "name": "OR",
+        "text": "Dà 1 se almeno un ingresso è 1."
+      },
+      {
+        "name": "XOR",
+        "text": "Dà 1 se gli ingressi sono diversi."
+      },
+      {
+        "name": "NOT",
+        "text": "Inverte il segnale: 1 diventa 0 e 0 diventa 1."
+      },
+      {
+        "name": "NAND / NOR",
+        "text": "Come AND e OR, ma con l'uscita invertita."
+      }
+    ],
+    "outro": "Nei nostri progetti le stesse logiche girano nel firmware delle centraline: comandi, consensi e sicurezze.",
+    "cta": "Parliamo del tuo progetto"
   },
   "footer": {
     "copy": "© 2026 drme.tech · Elettronica su misura per veicoli unici"

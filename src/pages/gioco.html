@@ -1,0 +1,41 @@
+<section class="hero small"><div class="wrap"><h1>{{gioco.title}}</h1></div></section>
+
+<section><div class="wrap">
+  <p class="lead">{{gioco.lead}}</p>
+  <div class="game" data-game
+    data-level="{{gioco.level}}" data-moves="{{gioco.moves}}" data-best="{{gioco.best}}"
+    data-switch="{{gioco.switchLabel}}" data-on="{{gioco.on}}" data-off="{{gioco.off}}"
+    data-led-off="{{gioco.ledOff}}" data-led-on="{{gioco.ledOn}}"
+    data-solved="{{gioco.solved}}" data-perfect="{{gioco.solvedPerfect}}" data-alt="{{gioco.circuitAlt}}">
+    <div class="game-bar">
+      <span class="game-level" data-g="level"></span>
+      <span class="game-stat" data-g="moves"></span>
+      <span class="game-stat" data-g="best"></span>
+    </div>
+    <div class="game-board">
+      <svg class="game-svg" data-g="svg" role="img"></svg>
+    </div>
+    <div class="game-switches" data-g="switches"></div>
+    <p class="game-msg" data-g="msg" role="status" aria-live="polite"></p>
+    <div class="game-actions">
+      <button class="btn game-next" type="button" data-g="next" hidden>{{gioco.next}}</button>
+      <button class="copy" type="button" data-g="reset">{{gioco.reset}}</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>{{gioco.rulesTitle}}</h2>
+  <p class="lead">{{gioco.rulesText}}</p>
+  <div class="why">
+    {{#each gioco.gates}}
+    <div><h3>{{.name}}</h3><p>{{.text}}</p></div>
+    {{/each}}
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="lead">{{gioco.outro}}</p>
+  <p><a class="btn" href="{{{page.base}}}/contatti/">{{gioco.cta}}</a></p>
+</div></section>
+<script src="/assets/gioco.js" defer></script>
