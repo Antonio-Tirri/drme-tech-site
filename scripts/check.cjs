@@ -8,7 +8,7 @@
 //   5. "riduci movimento": nessuna animazione in corso
 //   6. tutti i file /assets/ referenziati rispondono 200
 //   7. home: la scheda si monta scorrendo; con riduci movimento resta statica e completa
-//   8. schermata d'ingresso: appare alla prima visita, si chiude con clic/Invio, non riappare nella sessione
+//   8. schermata d'ingresso: appare alla prima visita, si chiude con un'azione qualsiasi (clic, tasti, rotella, trascinamento), non riappare nella sessione
 // Esce con codice 1 se un controllo fallisce.
 const http = require("node:http");
 const fs = require("node:fs");
@@ -179,6 +179,26 @@ async function heroHeights(page) {
     const again = await page.evaluate(() => document.documentElement.classList.contains("ingresso-on"));
     if (again) fail(where, "riappare nella stessa sessione");
     if (errs.length) fail(where, `errori JavaScript: ${errs.join(" | ")}`);
+    await ctx.close();
+  }
+
+  // Schermata d'ingresso: si entra con un'azione qualsiasi (freccia, rotella, trascinamento).
+  for (const how of ["ArrowDown", "wheel", "swipe"]) {
+    const where = `ingresso con ${how}`;
+    const ctx = await browser.newContext({ viewport: VIEWPORTS[1], hasTouch: how === "swipe" });
+    const page = await ctx.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.goto(base + "/", { waitUntil: "load" });
+    await page.waitForTimeout(400);
+    if (how === "ArrowDown") await page.keyboard.press("ArrowDown");
+    else if (how === "wheel") { await page.mouse.move(200, 300); await page.mouse.wheel(0, 300); }
+    else await page.evaluate(() => {
+      const t = (y) => new Touch({ identifier: 1, target: document.body, clientX: 200, clientY: y });
+      document.body.dispatchEvent(new TouchEvent("touchstart", { touches: [t(500)], bubbles: true, cancelable: true }));
+      document.body.dispatchEvent(new TouchEvent("touchmove", { touches: [t(400)], bubbles: true, cancelable: true }));
+    });
+    await page.waitForTimeout(1000);
+    if (await page.evaluate(() => document.documentElement.classList.contains("ingresso-on"))) fail(where, "non si chiude");
     await ctx.close();
   }
 

@@ -193,7 +193,7 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 .ingresso canvas { position: absolute; inset: 0; display: block; }
 .ingresso button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: transparent; color: var(--blue-text); cursor: pointer; font: inherit; }
 .ingresso button:focus-visible { outline: none; }
-.ingresso-hint { position: absolute; left: 50%; top: 74%; transform: translateX(-50%); white-space: nowrap; padding: 6px 16px; border-radius: 999px; background: var(--splash-bg); font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; opacity: 0; }
+.ingresso-hint { position: absolute; left: 50%; top: 74%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); text-align: center; line-height: 1.6; padding: 6px 16px; border-radius: 999px; background: var(--splash-bg); font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; opacity: 0; }
 .ingresso.ready .ingresso-hint { opacity: 1; }
 .ingresso.out { opacity: 0; pointer-events: none; }
 

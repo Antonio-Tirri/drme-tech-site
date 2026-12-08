@@ -263,8 +263,8 @@
     "copy": "© 2026 drme.tech · Custom electronics for one-of-a-kind vehicles"
   },
   "splash": {
-    "click": "Click to enter",
-    "tap": "Tap to enter",
+    "click": "Press any key or scroll to enter",
+    "tap": "Tap or swipe to enter",
     "label": "Enter the drme tech website"
   }
 }

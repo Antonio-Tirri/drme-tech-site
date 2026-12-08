@@ -7,6 +7,16 @@
   <a class="scroll-cue" href="#scheda"><span>{{home.scrollHint}}</span></a>
 </div></section>
 
+<section class="band" data-band aria-labelledby="settori">
+  <div class="wrap"><p class="eyebrow" id="settori">{{metodo.sectorsTitle}}</p></div>
+  <ul class="band-row">
+    {{#each metodo.sectors}}<li>{{.name}}</li>{{/each}}
+  </ul>
+  <div class="band-row band-row-2" aria-hidden="true">
+    {{#each metodo.sectors}}<span>{{.name}}</span>{{/each}}
+  </div>
+</section>
+
 <!-- Scheda che si monta allo scorrimento: un passo per servizio.
      Senza JavaScript o con "riduci movimento" resta una sezione normale: scheda montata e lista dei servizi. -->
 <section class="asm lit" id="scheda" data-asm>
@@ -80,16 +90,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band" data-band aria-labelledby="settori">
-  <div class="wrap"><p class="eyebrow" id="settori">{{metodo.sectorsTitle}}</p></div>
-  <ul class="band-row">
-    {{#each metodo.sectors}}<li>{{.name}}</li>{{/each}}
-  </ul>
-  <div class="band-row band-row-2" aria-hidden="true">
-    {{#each metodo.sectors}}<span>{{.name}}</span>{{/each}}
   </div>
 </section>
 

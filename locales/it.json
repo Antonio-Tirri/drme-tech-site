@@ -263,8 +263,8 @@
     "copy": "© 2026 drme.tech · Elettronica su misura per veicoli unici"
   },
   "splash": {
-    "click": "Clicca per entrare",
-    "tap": "Tocca per entrare",
+    "click": "Premi un tasto o scorri per entrare",
+    "tap": "Tocca o scorri per entrare",
     "label": "Entra nel sito drme tech"
   }
 }
