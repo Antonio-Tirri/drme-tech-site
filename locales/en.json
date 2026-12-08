@@ -56,7 +56,7 @@
     ],
     "carEyebrow": "Inside the vehicle",
     "carTitle": "The electronics that connect everything",
-    "carText": "Scroll down: control units, networks and harnesses light up one by one.",
+    "carText": "Scroll down: control units, networks and harnesses light up one by one, all the way to the headlights and tail lights.",
     "carLabels": {
       "ecu": "Control unit",
       "dash": "Switch panel",
@@ -64,7 +64,7 @@
       "rear": "Rear lights",
       "bus": "CAN network"
     },
-    "carAlt": "Diagram of a vehicle with control units, CAN network and lights connected by the harness",
+    "carAlt": "Sports concept car with control units, CAN network, headlights and tail lights connected by the harness",
     "processEyebrow": "Process",
     "processTitle": "From brief to road",
     "processLink": "How we work",

@@ -17,10 +17,10 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Veicolo: cavi e centraline si accendono uno alla volta mentre la sezione scorre nello schermo.
+// Veicolo: cavi, centraline e infine fari e luci posteriori si accendono uno alla volta mentre la sezione scorre nello schermo.
 document.querySelectorAll("[data-car]").forEach((sec) => {
   if (reduceMotion) return; // tutto acceso, fermo
-  const parts = [...sec.querySelectorAll(".wire, .node")];
+  const parts = [...sec.querySelectorAll(".wire, .node, .lamp")];
   sec.classList.add("armed");
   let ticking = false;
   const update = () => {
@@ -28,7 +28,7 @@ document.querySelectorAll("[data-car]").forEach((sec) => {
     const r = sec.getBoundingClientRect();
     // 0 quando la sezione entra dal basso, 1 quando il suo centro arriva a metà schermo.
     const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.5 + r.height * 0.5)));
-    parts.forEach((p, i) => p.classList.toggle("lit", i / parts.length < k * 1.05));
+    parts.forEach((p, i) => p.classList.toggle("lit", i / parts.length < k * 1.3));
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update);

@@ -73,9 +73,9 @@
           <svg class="ly ly-3" viewBox="0 0 600 380" aria-hidden="true">
             <rect class="conn" x="30" y="150" width="54" height="100" rx="6"/>
             <path class="conn-pins" d="M44 166 H70 M44 182 H70 M44 198 H70 M44 214 H70 M44 230 H70"/>
-            <path class="wire3" d="M30 166 C0 166 -6 130 -40 120"/>
-            <path class="wire3" d="M30 182 C-6 182 -14 168 -52 166"/>
-            <path class="wire3" d="M30 214 C-6 214 -14 230 -52 236"/>
+            <path class="wire3 c-red" d="M30 166 C0 166 -6 130 -40 120"/>
+            <path class="wire3 c-amber" d="M30 182 C-6 182 -14 168 -52 166"/>
+            <path class="wire3 c-green" d="M30 214 C-6 214 -14 230 -52 236"/>
             <path class="wire3" d="M30 230 C0 232 -6 270 -40 284"/>
           </svg>
           <svg class="ly ly-4" viewBox="0 0 600 380" aria-hidden="true">
@@ -99,27 +99,47 @@
     <h2 data-split>{{home.carTitle}}</h2>
     <p class="lead">{{home.carText}}</p>
   </div>
-  <svg class="car" viewBox="0 0 640 300" role="img" aria-label="{{home.carAlt}}">
-    <path class="car-body" d="M38 214 C40 186 62 168 110 160 L178 150 C206 120 248 94 300 86 C352 80 404 84 446 104 L512 138 C566 146 600 166 604 214 L540 214 A40 40 0 0 0 460 214 L200 214 A40 40 0 0 0 120 214 Z"/>
-    <path class="car-body" d="M206 148 C232 122 266 104 306 100 L386 100 C412 104 436 116 456 136 Z"/>
-    <path class="car-body" d="M330 100 L326 146"/>
-    <circle class="car-body" cx="160" cy="218" r="38"/><circle class="car-body" cx="160" cy="218" r="16"/>
-    <circle class="car-body" cx="500" cy="218" r="38"/><circle class="car-body" cx="500" cy="218" r="16"/>
-    <path class="wire" d="M300 176 H124 V182"/>
-    <path class="wire" d="M300 176 V124 H262"/>
-    <path class="wire" d="M300 176 H418"/>
-    <path class="wire" d="M418 176 H560 V184"/>
-    <path class="wire" d="M300 176 V200 H372"/>
-    <rect class="node" x="290" y="166" width="20" height="20" rx="3"/>
-    <rect class="node" x="252" y="114" width="20" height="20" rx="3"/>
-    <rect class="node" x="114" y="176" width="20" height="14" rx="3"/>
-    <rect class="node" x="550" y="178" width="20" height="14" rx="3"/>
-    <rect class="node" x="408" y="166" width="20" height="20" rx="3"/>
-    <text class="car-label" x="300" y="246" text-anchor="middle">{{home.carLabels.ecu}}</text>
-    <text class="car-label" x="262" y="68" text-anchor="middle">{{home.carLabels.dash}}</text>
-    <text class="car-label" x="70" y="150" text-anchor="middle">{{home.carLabels.front}}</text>
-    <text class="car-label" x="586" y="122" text-anchor="end">{{home.carLabels.rear}}</text>
-    <text class="car-label" x="418" y="246" text-anchor="middle">{{home.carLabels.bus}}</text>
+  <svg class="car" viewBox="-70 40 720 240" role="img" aria-label="{{home.carAlt}}">
+    <defs>
+      <linearGradient id="car-beam" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" class="beam-a"/><stop offset="1" class="beam-b"/>
+      </linearGradient>
+      <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" class="paint-a"/><stop offset="1" class="paint-b"/>
+      </linearGradient>
+    </defs>
+    <!-- Concept sportivo: muso basso a sinistra, coda tronca a destra. -->
+    <path class="car-shape" d="M30 200 C30 188 38 180 58 176 L150 162 C204 132 254 108 322 102 C384 98 432 106 482 126 L562 152 C592 160 610 174 612 196 L612 206 L548 206 A44 44 0 0 0 460 206 L210 206 A44 44 0 0 0 122 206 L40 206 C33 206 30 204 30 200 Z"/>
+    <path class="car-body" d="M200 152 C240 126 282 114 332 112 L402 114 C432 118 454 128 472 140 Z"/>
+    <path class="car-body" d="M338 112 L344 146"/>
+    <path class="car-body accent" d="M360 176 C410 168 446 170 486 184"/>
+    <path class="car-body" d="M558 150 L600 140 L604 148"/>
+    <circle class="car-body" cx="166" cy="210" r="36"/><circle class="car-body rim" cx="166" cy="210" r="18"/>
+    <circle class="car-body" cx="504" cy="210" r="36"/><circle class="car-body rim" cx="504" cy="210" r="18"/>
+    <path class="wire w-light" d="M300 180 H104 V178"/>
+    <path class="wire w-dash" d="M300 180 V144 H272"/>
+    <path class="wire w-can" d="M300 180 H418"/>
+    <path class="wire w-tail" d="M418 180 H584 V170"/>
+    <path class="wire w-can" d="M300 180 V196 H372"/>
+    <rect class="node" x="290" y="170" width="20" height="20" rx="3"/>
+    <rect class="node" x="252" y="136" width="20" height="16" rx="3"/>
+    <rect class="node" x="96" y="172" width="16" height="12" rx="3"/>
+    <rect class="node" x="576" y="164" width="16" height="12" rx="3"/>
+    <rect class="node" x="408" y="170" width="20" height="20" rx="3"/>
+    <g class="lamp head">
+      <path class="beam" d="M50 176 L-70 140 L-70 222 Z"/>
+      <path class="lamp-glow" d="M48 179 L100 168"/>
+      <path class="lamp-light" d="M48 179 L100 168"/>
+    </g>
+    <g class="lamp tail">
+      <path class="lamp-glow" d="M566 156 L610 170 L610 186"/>
+      <path class="lamp-light" d="M566 156 L610 170 L610 186"/>
+    </g>
+    <text class="car-label" x="290" y="246" text-anchor="end">{{home.carLabels.ecu}}</text>
+    <text class="car-label" x="262" y="86" text-anchor="middle">{{home.carLabels.dash}}</text>
+    <text class="car-label" x="40" y="136" text-anchor="middle">{{home.carLabels.front}}</text>
+    <text class="car-label" x="612" y="120" text-anchor="end">{{home.carLabels.rear}}</text>
+    <text class="car-label" x="318" y="246" text-anchor="start">{{home.carLabels.bus}}</text>
   </svg>
 </div></section>
 

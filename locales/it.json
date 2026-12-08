@@ -56,7 +56,7 @@
     ],
     "carEyebrow": "Dentro il veicolo",
     "carTitle": "L'elettronica che collega tutto",
-    "carText": "Scorri la pagina: centraline, reti e cablaggi si accendono uno alla volta.",
+    "carText": "Scorri la pagina: centraline, reti e cablaggi si accendono uno alla volta, fino ai fari e alle luci posteriori.",
     "carLabels": {
       "ecu": "Centralina",
       "dash": "Quadro comandi",
@@ -64,7 +64,7 @@
       "rear": "Luci posteriori",
       "bus": "Rete CAN"
     },
-    "carAlt": "Schema di un veicolo con centraline, rete CAN e luci collegate dal cablaggio",
+    "carAlt": "Concept car sportiva con centraline, rete CAN, fari e luci posteriori collegati dal cablaggio",
     "processEyebrow": "Processo",
     "processTitle": "Dal brief alla strada",
     "processLink": "Come lavoriamo",
