@@ -86,7 +86,13 @@
         "title": "Complete documentation",
         "text": "Schematics, pinouts, bills of materials and assembly manuals."
       }
-    ]
+    ],
+    "scrollHint": "Scroll",
+    "boardAlt": "Circuit board assembling layer by layer: traces, microcontroller, connectors, CAN bus and a lit LED",
+    "finalEyebrow": "Your next project",
+    "finalTitle": "Let's power up your vehicle",
+    "finalText": "Tell us what you need: we reply with a first technical assessment and a timeline.",
+    "finalGame": "Or try lighting an LED"
   },
   "servizi": {
     "title": "Services",

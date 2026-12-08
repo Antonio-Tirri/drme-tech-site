@@ -7,7 +7,8 @@
 //   4. lo stesso, simulando un foglio di stile vecchio/assente in cache
 //   5. "riduci movimento": nessuna animazione in corso
 //   6. tutti i file /assets/ referenziati rispondono 200
-//   7. schermata d'ingresso: appare alla prima visita, si chiude con clic/Invio, non riappare nella sessione
+//   7. home: la scheda si monta scorrendo; con riduci movimento resta statica e completa
+//   8. schermata d'ingresso: appare alla prima visita, si chiude con clic/Invio, non riappare nella sessione
 // Esce con codice 1 se un controllo fallisce.
 const http = require("node:http");
 const fs = require("node:fs");
@@ -129,6 +130,31 @@ async function heroHeights(page) {
   }
 
 
+  // Home a scorrimento: la scheda si monta fino al LED acceso; con "riduci movimento" nessuna scena animata.
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    for (const vp of VIEWPORTS) {
+      const where = `home a scorrimento (${reducedMotion}, ${vp.width}px)`;
+      const ctx = await browser.newContext({ viewport: vp, reducedMotion });
+      await ctx.addInitScript(() => sessionStorage.setItem("drme-ingresso", "1"));
+      const page = await ctx.newPage();
+      await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+      await page.goto(base + "/", { waitUntil: "load" });
+      const st = await page.evaluate(async () => {
+        const asm = document.querySelector("[data-asm]");
+        const armed = document.querySelectorAll(".armed").length;
+        const r = asm.getBoundingClientRect();
+        scrollTo(0, scrollY + r.top + r.height - innerHeight - 2);
+        await new Promise((res) => setTimeout(res, 1500));
+        return { armed, lit: asm.classList.contains("lit"), on: asm.querySelectorAll(".asm-step.on").length, sw: document.documentElement.scrollWidth };
+      });
+      if (reducedMotion === "reduce" && st.armed) fail(where, `${st.armed} animazioni attive con riduci movimento`);
+      if (!st.lit) fail(where, "a fine scena il LED della scheda non è acceso");
+      if (reducedMotion !== "reduce" && st.on !== 1) fail(where, `passi visibili: ${st.on} invece di 1`);
+      if (st.sw > vp.width) fail(where, `scorrimento orizzontale: ${st.sw} px`);
+      await ctx.close();
+    }
+  }
+
   // Schermata d'ingresso.
   for (const reducedMotion of ["no-preference", "reduce"]) {
     const where = `ingresso (${reducedMotion})`;
@@ -163,5 +189,5 @@ async function heroHeights(page) {
     console.error(`Controllo FALLITO (${failures.length}):\n${failures.join("\n")}`);
     process.exit(1);
   }
-  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, schermata d'ingresso.`);
+  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, home a scorrimento, schermata d'ingresso.`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -86,7 +86,13 @@
         "title": "Documentazione completa",
         "text": "Schemi, pinout, distinte e manuali di assemblaggio."
       }
-    ]
+    ],
+    "scrollHint": "Scorri",
+    "boardAlt": "Scheda elettronica che si monta strato per strato: circuito, microcontrollore, connettori, rete CAN e LED acceso",
+    "finalEyebrow": "Il prossimo progetto",
+    "finalTitle": "Accendiamo il tuo veicolo",
+    "finalText": "Raccontaci cosa ti serve: ti rispondiamo con una prima valutazione tecnica e le tempistiche.",
+    "finalGame": "Oppure prova ad accendere un LED"
   },
   "servizi": {
     "title": "Servizi",
