@@ -56,7 +56,7 @@
     ],
     "carEyebrow": "Inside the vehicle",
     "carTitle": "The electronics that connect everything",
-    "carText": "Scroll down: control units, networks and harnesses light up one by one.",
+    "carText": "Scroll down: control units, networks and harnesses light up one by one, all the way to the headlights and tail lights.",
     "carLabels": {
       "ecu": "Control unit",
       "dash": "Switch panel",
@@ -64,7 +64,7 @@
       "rear": "Rear lights",
       "bus": "CAN network"
     },
-    "carAlt": "Diagram of a vehicle with control units, CAN network and lights connected by the harness",
+    "carAlt": "Sports concept car with control units, CAN network, headlights and tail lights connected by the harness",
     "processEyebrow": "Process",
     "processTitle": "From brief to road",
     "processLink": "How we work",
@@ -86,7 +86,13 @@
         "title": "Complete documentation",
         "text": "Schematics, pinouts, bills of materials and assembly manuals."
       }
-    ]
+    ],
+    "scrollHint": "Scroll",
+    "boardAlt": "Circuit board assembling layer by layer: traces, microcontroller, connectors, CAN bus and a lit LED",
+    "finalEyebrow": "Your next project",
+    "finalTitle": "Let's power up your vehicle",
+    "finalText": "Tell us what you need: we reply with a first technical assessment and a timeline.",
+    "finalGame": "Or try lighting an LED"
   },
   "servizi": {
     "title": "Services",
@@ -257,8 +263,8 @@
     "copy": "© 2026 drme.tech · Custom electronics for one-of-a-kind vehicles"
   },
   "splash": {
-    "click": "Click to enter",
-    "tap": "Tap to enter",
+    "click": "Press any key or scroll to enter",
+    "tap": "Tap or swipe to enter",
     "label": "Enter the drme tech website"
   }
 }

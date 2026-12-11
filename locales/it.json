@@ -56,7 +56,7 @@
     ],
     "carEyebrow": "Dentro il veicolo",
     "carTitle": "L'elettronica che collega tutto",
-    "carText": "Scorri la pagina: centraline, reti e cablaggi si accendono uno alla volta.",
+    "carText": "Scorri la pagina: centraline, reti e cablaggi si accendono uno alla volta, fino ai fari e alle luci posteriori.",
     "carLabels": {
       "ecu": "Centralina",
       "dash": "Quadro comandi",
@@ -64,7 +64,7 @@
       "rear": "Luci posteriori",
       "bus": "Rete CAN"
     },
-    "carAlt": "Schema di un veicolo con centraline, rete CAN e luci collegate dal cablaggio",
+    "carAlt": "Concept car sportiva con centraline, rete CAN, fari e luci posteriori collegati dal cablaggio",
     "processEyebrow": "Processo",
     "processTitle": "Dal brief alla strada",
     "processLink": "Come lavoriamo",
@@ -86,7 +86,13 @@
         "title": "Documentazione completa",
         "text": "Schemi, pinout, distinte e manuali di assemblaggio."
       }
-    ]
+    ],
+    "scrollHint": "Scorri",
+    "boardAlt": "Scheda elettronica che si monta strato per strato: circuito, microcontrollore, connettori, rete CAN e LED acceso",
+    "finalEyebrow": "Il prossimo progetto",
+    "finalTitle": "Accendiamo il tuo veicolo",
+    "finalText": "Raccontaci cosa ti serve: ti rispondiamo con una prima valutazione tecnica e le tempistiche.",
+    "finalGame": "Oppure prova ad accendere un LED"
   },
   "servizi": {
     "title": "Servizi",
@@ -257,8 +263,8 @@
     "copy": "© 2026 drme.tech · Elettronica su misura per veicoli unici"
   },
   "splash": {
-    "click": "Clicca per entrare",
-    "tap": "Tocca per entrare",
+    "click": "Premi un tasto o scorri per entrare",
+    "tap": "Tocca o scorri per entrare",
     "label": "Entra nel sito drme tech"
   }
 }

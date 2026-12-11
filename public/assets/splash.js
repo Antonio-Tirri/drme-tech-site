@@ -1,5 +1,6 @@
 // Schermata d'ingresso: il logo drme tech si accende pixel per pixel, le piste del circuito
-// lo raggiungono dai bordi, e un clic (o Invio / Spazio / Esc) porta nel sito.
+// lo raggiungono dai bordi, e un'azione qualsiasi porta nel sito: clic o tocco, rotella,
+// trascinamento sul telefono, frecce, Invio, Spazio, Esc o qualunque altro tasto.
 // - Appare una volta per sessione del browser (sessionStorage), su qualunque pagina si arrivi.
 // - Senza JavaScript non appare: il contenuto del sito è sempre nell'HTML.
 // - "Riduci movimento": logo già acceso e fermo, uscita senza zoom.
@@ -184,7 +185,18 @@
   layout();
   addEventListener("resize", () => { if (!leaving) { layout(); if (reduce) draw(0); } });
   btn.addEventListener("click", enter);
-  addEventListener("keydown", (e) => { if (!leaving && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); enter(); } });
+  // Qualunque tasto (tranne i soli modificatori, es. Shift o Ctrl premuti da soli).
+  const MODS = new Set(["Shift", "Control", "Alt", "Meta", "AltGraph", "CapsLock", "Fn"]);
+  addEventListener("keydown", (e) => {
+    if (leaving || MODS.has(e.key)) return;
+    if (e.key !== "Tab") e.preventDefault();
+    enter();
+  });
+  // Rotella, trackpad o trascinamento del dito: il primo gesto di scorrimento fa entrare.
+  addEventListener("wheel", (e) => { if (!leaving) { e.preventDefault(); enter(); } }, { passive: false });
+  addEventListener("touchmove", (e) => { if (!leaving) { e.preventDefault(); enter(); } }, { passive: false });
+  // Clic o tocco in qualunque punto (anche fuori dal pulsante).
+  box.addEventListener("pointerdown", (e) => { if (e.target !== btn) enter(); });
   btn.focus({ preventScroll: true });
   if (reduce) { box.classList.add("ready"); draw(0); } else raf = requestAnimationFrame(draw);
 })();
