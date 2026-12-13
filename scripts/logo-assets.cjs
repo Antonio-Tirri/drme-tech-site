@@ -69,7 +69,7 @@ async function png(file, svgText, width, height) {
   const out = process.argv[2];
   if (!out) return;
   fs.mkdirSync(out, { recursive: true });
-  const ver = "v1";
+  const ver = "v2";
   const pad = U * 2;
   const variants = [
     ["drme-tech_logo_scuro", WHITE, BG],   // per sfondo scuro

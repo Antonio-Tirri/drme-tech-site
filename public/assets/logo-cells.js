@@ -58,9 +58,9 @@ window.DRME_LOGO = (() => {
   const TOP = "drme", SUB = "tech";
   function cells() {
     const top = wordCells(TOP, 1, true), bt = bounds(top);
-    // Sottotitolo: celle al 77% di quelle del nome (come nel logo originale) e spaziatura
-    // tra le lettere allargata finché la riga è larga quanto il nome; se è più largo, si riduce.
-    const SUBK = 0.7745, gaps = SUB.replace(/ /g, "").length - 1;
+    // Sottotitolo: celle grandi come quelle di "rme" e spaziatura tra le lettere allargata
+    // finché la riga è larga quanto il nome; se è più largo, si riduce.
+    const SUBK = 1, gaps = SUB.replace(/ /g, "").length - 1;
     const el1 = wordCells(SUB, SUBK, false), w1 = bounds(el1).w;
     const el = w1 >= bt.w
       ? wordCells(SUB, SUBK * bt.w / w1, false)
