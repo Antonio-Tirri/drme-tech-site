@@ -47,13 +47,33 @@
       </div>
       <div class="board3d" role="img" aria-label="{{home.boardAlt}}">
         <div class="rig">
-          <svg class="ly ly-0" viewBox="0 0 600 380" aria-hidden="true">
+          <div class="ly ly-shadow" data-at="-1" aria-hidden="true"></div>
+          <!-- Circuito multistrato: sotto lo strato dei componenti ci sono massa, alimentazione e lato inferiore. -->
+          <svg class="ly st st-4" data-at="-1" viewBox="0 0 600 380" aria-hidden="true">
+            <rect class="sheet" x="10" y="10" width="580" height="360" rx="18"/>
+            <path class="st-trace" d="M90 300 H260 V250 M330 70 H520 V160 M120 90 V200 H200 M420 300 H540"/>
+            <circle class="hole" cx="40" cy="40" r="9"/><circle class="hole" cx="560" cy="40" r="9"/><circle class="hole" cx="40" cy="340" r="9"/><circle class="hole" cx="560" cy="340" r="9"/>
+            <text class="st-tag" x="64" y="352">{{home.pcbLayers.bottom}}</text>
+          </svg>
+          <svg class="ly st st-3" data-at="-1" viewBox="0 0 600 380" aria-hidden="true">
+            <rect class="sheet" x="10" y="10" width="580" height="360" rx="18"/>
+            <path class="pour" d="M40 70 H290 V190 H200 V330 H40 Z M320 60 H560 V200 H420 V320 H320 Z"/>
+            <circle class="hole" cx="40" cy="40" r="9"/><circle class="hole" cx="560" cy="40" r="9"/><circle class="hole" cx="40" cy="340" r="9"/><circle class="hole" cx="560" cy="340" r="9"/>
+            <text class="st-tag" x="64" y="352">{{home.pcbLayers.pwr}}</text>
+          </svg>
+          <svg class="ly st st-2" data-at="-1" viewBox="0 0 600 380" aria-hidden="true">
+            <rect class="sheet" x="10" y="10" width="580" height="360" rx="18"/>
+            <rect class="pour" x="34" y="34" width="532" height="312" rx="12"/>
+            <circle class="hole" cx="40" cy="40" r="9"/><circle class="hole" cx="560" cy="40" r="9"/><circle class="hole" cx="40" cy="340" r="9"/><circle class="hole" cx="560" cy="340" r="9"/>
+            <text class="st-tag" x="64" y="352">{{home.pcbLayers.gnd}}</text>
+          </svg>
+          <svg class="ly ly-0" data-at="-1" viewBox="0 0 600 380" aria-hidden="true">
             <rect class="pcb" x="10" y="10" width="580" height="360" rx="18"/>
             <rect class="pcb-edge" x="22" y="22" width="556" height="336" rx="10"/>
-            <circle class="hole" cx="40" cy="40" r="9"/><circle class="hole" cx="560" cy="40" r="9"/>
-            <circle class="hole" cx="40" cy="340" r="9"/><circle class="hole" cx="560" cy="340" r="9"/>
+            <circle class="hole" cx="40" cy="40" r="9"/><circle class="hole" cx="560" cy="40" r="9"/><circle class="hole" cx="40" cy="340" r="9"/><circle class="hole" cx="560" cy="340" r="9"/>
+            <text class="st-tag" x="64" y="352">{{home.pcbLayers.top}}</text>
           </svg>
-          <svg class="ly ly-1" viewBox="0 0 600 380" aria-hidden="true">
+          <svg class="ly ly-1" data-at="0" viewBox="0 0 600 380" aria-hidden="true">
             <path class="trace" pathLength="1" d="M290 140 V80 H180 V62"/>
             <path class="trace" pathLength="1" d="M350 175 H450 V122 H500"/>
             <path class="trace" pathLength="1" d="M300 240 V292 H170"/>
@@ -66,7 +86,7 @@
             <circle class="via" cx="170" cy="292" r="5"/><circle class="via" cx="430" cy="286" r="5"/>
             <circle class="via" cx="470" cy="96" r="5"/><circle class="via" cx="120" cy="190" r="5"/>
           </svg>
-          <svg class="ly ly-2" viewBox="0 0 600 380" aria-hidden="true">
+          <svg class="ly ly-2" data-at="1" viewBox="0 0 600 380" aria-hidden="true">
             <g class="mcu-pins">
               <path d="M262 136 V128 M278 136 V128 M294 136 V128 M310 136 V128 M326 136 V128 M342 136 V128"/>
               <path d="M262 244 V252 M278 244 V252 M294 244 V252 M310 244 V252 M326 244 V252 M342 244 V252"/>
@@ -82,7 +102,7 @@
             <rect class="cap" x="214" y="104" width="16" height="10" rx="2"/><rect class="cap" x="378" y="140" width="10" height="16" rx="2"/>
             <rect class="cap" x="378" y="224" width="10" height="16" rx="2"/><rect class="cap" x="214" y="262" width="16" height="10" rx="2"/>
           </svg>
-          <svg class="ly ly-3" viewBox="0 0 600 380" aria-hidden="true">
+          <svg class="ly ly-3" data-at="2" viewBox="0 0 600 380" aria-hidden="true">
             <rect class="conn" x="30" y="150" width="54" height="100" rx="6"/>
             <path class="conn-pins" d="M44 166 H70 M44 182 H70 M44 198 H70 M44 214 H70 M44 230 H70"/>
             <path class="wire3 c-red" d="M30 166 C0 166 -6 130 -40 120"/>
@@ -90,13 +110,14 @@
             <path class="wire3 c-green" d="M30 214 C-6 214 -14 230 -52 236"/>
             <path class="wire3" d="M30 230 C0 232 -6 270 -40 284"/>
           </svg>
-          <svg class="ly ly-4" viewBox="0 0 600 380" aria-hidden="true">
+          <svg class="ly ly-4" data-at="3" viewBox="0 0 600 380" aria-hidden="true">
             <rect class="chip" x="276" y="300" width="48" height="34" rx="4"/>
             <path class="can can-h" d="M70 344 H530 C556 344 566 336 600 334"/>
             <path class="can can-l" d="M70 354 H530 C556 354 566 362 600 364"/>
           </svg>
-          <svg class="ly ly-5" viewBox="0 0 600 380" aria-hidden="true">
-            <circle class="led-halo" cx="470" cy="62" r="34"/>
+          <svg class="ly ly-5" data-at="4" viewBox="0 0 600 380" aria-hidden="true">
+            <defs><radialGradient id="led-glow"><stop offset="0" class="glow-a"/><stop offset="1" class="glow-b"/></radialGradient></defs>
+            <circle class="led-halo" cx="470" cy="62" r="40"/>
             <circle class="led" cx="470" cy="62" r="12"/>
           </svg>
         </div>

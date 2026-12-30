@@ -31,7 +31,7 @@
       {
         "n": "01",
         "title": "PCB",
-        "text": "Schematics and layout in KiCad, 3D models for mechanical design, prototypes and small production runs."
+        "text": "Multilayer schematics and layout in KiCad, 3D models for mechanical design, prototypes and small production runs."
       },
       {
         "n": "02",
@@ -94,7 +94,13 @@
     "finalText": "Tell us what you need: we reply with a first technical assessment and a timeline.",
     "finalGame": "Or try lighting an LED",
     "bandPrev": "Previous sectors",
-    "bandNext": "Next sectors"
+    "bandNext": "Next sectors",
+    "pcbLayers": {
+      "top": "L1 · Signals and parts",
+      "gnd": "L2 · Ground",
+      "pwr": "L3 · Power",
+      "bottom": "L4 · Signals"
+    }
   },
   "servizi": {
     "title": "Services",
