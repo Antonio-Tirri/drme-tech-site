@@ -9,6 +9,7 @@
 //   6. tutti i file /assets/ referenziati rispondono 200
 //   7. home: la scheda si monta scorrendo; con riduci movimento resta statica e completa
 //   8. schermata d'ingresso: appare alla prima visita, si chiude con un'azione qualsiasi (clic, tasti, rotella, trascinamento), non riappare nella sessione
+//   9. giochi: i quattro giochi basati su giochi.js si completano davvero (primo livello)
 // Esce con codice 1 se un controllo fallisce.
 const http = require("node:http");
 const fs = require("node:fs");
@@ -16,7 +17,8 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const DIST = path.join(__dirname, "..", "dist");
-const PAGES = ["/", "/servizi/", "/metodo/", "/gioco/", "/contatti/", "/en/", "/en/servizi/", "/en/metodo/", "/en/gioco/", "/en/contatti/"];
+const GAMES = ["accendi-il-led", "trova-il-guasto", "sbroglia-la-scheda", "decodifica-il-can", "anima-le-luci"].map((g) => `/gioco/${g}/`);
+const PAGES = ["/", "/servizi/", "/metodo/", "/gioco/", ...GAMES, "/contatti/"].flatMap((p) => [p, `/en${p}`]);
 const VIEWPORTS = [{ width: 1280, height: 800 }, { width: 400, height: 820 }];
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".xml": "application/xml", ".txt": "text/plain" };
 
@@ -202,6 +204,86 @@ async function heroHeights(page) {
     await ctx.close();
   }
 
+  // Giochi: si gioca il primo livello come farebbe un visitatore, a 400 px, e si passa al secondo.
+  const PLAY = {
+    "trova-il-guasto": async (page) => {
+      const n = await page.locator(".fp").count();
+      for (let i = 0; i < n && (await page.locator('[data-g="next"]').isHidden()); i++) {
+        await page.locator(".fp").nth(i).press("Enter");
+        await page.click('[data-g="repair"]');
+      }
+    },
+    "sbroglia-la-scheda": async (page) => {
+      // Prova gli ordini delle piste finché la via più corta basta per tutte.
+      const { size, pads } = await page.evaluate(() => {
+        const pads = {};
+        document.querySelectorAll(".rp").forEach((g) => (pads[g.dataset.n] ||= []).push(+g.dataset.c));
+        return { size: document.querySelector(".route-svg").viewBox.baseVal.width / 40, pads: Object.values(pads) };
+      });
+      const orders = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => orders([...a.slice(0, i), ...a.slice(i + 1)]).map((o) => [x, ...o])));
+      const route = (order) => {
+        const busy = new Set(pads.flat()), out = [];
+        for (const n of order) {
+          const [a, b] = pads[n], from = new Map([[a, null]]), q = [a];
+          for (const c of q) for (const [d, ok] of [[-1, c % size], [1, c % size < size - 1], [-size, c >= size], [size, c < size * (size - 1)]])
+            if (ok && !from.has(c + d) && (c + d === b || !busy.has(c + d))) { from.set(c + d, c); q.push(c + d); }
+          if (!from.has(b)) return null;
+          const path = [];
+          for (let c = b; c != null; c = from.get(c)) path.unshift(c);
+          path.forEach((c) => busy.add(c));
+          out.push(path);
+        }
+        return out;
+      };
+      const paths = orders(pads.map((_, n) => n)).map(route).find(Boolean);
+      const box = await page.locator(".route-svg").boundingBox();
+      const at = (c) => [box.x + ((c % size) + 0.5) * box.width / size, box.y + (Math.floor(c / size) + 0.5) * box.height / size];
+      for (const path of paths || []) {
+        await page.mouse.move(...at(path[0]));
+        await page.mouse.down();
+        for (const c of path) await page.mouse.move(...at(c));
+        await page.mouse.up();
+      }
+    },
+    "decodifica-il-can": async (page) => {
+      const n = await page.locator(".can-byte").count();
+      for (let i = 0; i < n * 2 && (await page.locator('[data-g="next"]').isHidden()); i++) await page.locator(".can-byte").nth(i % n).click();
+    },
+    "anima-le-luci": async (page) => {
+      await page.click('[data-g="step"]');
+      for (let t = 0; t < 4; t++) {
+        const row = await page.evaluate(() => ({
+          y: [...document.querySelectorAll(".lr")].findIndex((r) => r.classList.contains("cur")),
+          on: [...document.querySelectorAll('[data-g="target"] .lb')].map((e) => +e.className.slice(-1)),
+        }));
+        for (const [i, taps] of row.on.entries()) for (let k = 0; k < taps; k++) await page.locator(".lr").nth(row.y).locator("button").nth(i).click();
+        if (t < 3) await page.click('[data-g="step"]');
+      }
+    },
+  };
+  for (const [game, play] of Object.entries(PLAY)) {
+    const where = `gioco ${game}`;
+    const ctx = await browser.newContext({ viewport: VIEWPORTS[1] });
+    await ctx.addInitScript(() => sessionStorage.setItem("drme-ingresso", "1"));
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(5000);
+    const errs = [];
+    page.on("pageerror", (e) => errs.push(e.message));
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.goto(`${base}/gioco/${game}/`, { waitUntil: "load" });
+    try {
+      await page.locator(".game").scrollIntoViewIfNeeded();
+      await play(page);
+      const before = await page.textContent('[data-g="level"]');
+      await page.click('[data-g="next"]');
+      if ((await page.textContent('[data-g="level"]')) === before) fail(where, "non passa al livello successivo");
+    } catch (e) {
+      fail(where, `il primo livello non si completa: ${e.message.split("\n")[0]}`);
+    }
+    if (errs.length) fail(where, `errori JavaScript: ${errs.join(" | ")}`);
+    await ctx.close();
+  }
+
   await browser.close();
   server.close();
 
@@ -209,5 +291,5 @@ async function heroHeights(page) {
     console.error(`Controllo FALLITO (${failures.length}):\n${failures.join("\n")}`);
     process.exit(1);
   }
-  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, home a scorrimento, schermata d'ingresso.`);
+  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, home a scorrimento, schermata d'ingresso, giochi.`);
 })().catch((e) => { console.error(e); process.exit(1); });

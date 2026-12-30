@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="/assets/giochi.css">
+<section class="hero small"><div class="wrap"><h1>{{can.title}}</h1></div></section>
+
+<section><div class="wrap">
+  <p class="game-back"><a class="more" href="{{{page.base}}}/gioco/">← {{giochi.back}}</a></p>
+  <p class="lead">{{can.lead}}</p>
+  <div class="game" data-gioco="can">
+    <script type="application/json">{{{json giochi}}}</script>
+    <script type="application/json">{{{json can.ui}}}</script>
+    <div class="game-bar">
+      <span class="game-level" data-g="level"></span>
+      <span class="game-stat" data-g="stat1"></span>
+      <span class="game-stat" data-g="stat2"></span>
+    </div>
+    <div class="game-board can-board" data-g="table" role="group"></div>
+    <div class="can-bits" data-g="bits" role="group" hidden></div>
+    <div class="game-switches" data-g="cmds" role="group"></div>
+    <p class="game-msg" data-g="msg" role="status" aria-live="polite"></p>
+    <div class="game-actions">
+      <button class="btn game-next" type="button" data-g="next" hidden>{{giochi.next}}</button>
+      <button class="copy" type="button" data-g="reset">{{giochi.reset}}</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>{{giochi.howTitle}}</h2>
+  <div class="why">
+    {{#each can.rules}}
+    <div><h3>{{.name}}</h3><p>{{.text}}</p></div>
+    {{/each}}
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="lead">{{can.outro}}</p>
+  <p><a class="btn" href="{{{page.base}}}/contatti/">{{giochi.cta}}</a></p>
+</div></section>
+<script src="/assets/giochi.js" defer></script>
+<script src="/assets/gioco-can.js" defer></script>
