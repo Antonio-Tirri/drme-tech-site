@@ -91,3 +91,71 @@ document.querySelectorAll("form[data-mailto]").forEach((f) => {
     location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(`${f.dataset.subject} — ${v("name")}`)}&body=${encodeURIComponent(body)}`;
   });
 });
+
+// Fascia dei settori: scorre piano da sola; si può trascinare (mouse o dito) e spostare con le frecce, avanti e indietro.
+// Si ferma col mouse sopra. Con "riduci movimento" resta una lista ferma su più righe.
+(() => {
+  const band = document.querySelector(".band");
+  if (!band || reduceMotion) return;
+  const view = band.querySelector(".band-view"), track = band.querySelector(".band-track");
+  const row = track.querySelector(".band-row"), nav = band.querySelector(".band-nav");
+  if (!view || !row) return;
+  band.classList.add("live");
+  if (nav) nav.hidden = false;
+  let x = 0, len = 1, speed = 0, last = 0, raf = 0, hover = false, drag = null, vel = 0, goal = null, visible = true;
+  const measure = () => { len = row.getBoundingClientRect().width || 1; speed = len / (innerWidth <= 860 ? 70 : 125); };
+  const wrap = () => { x = ((x % len) + len) % len; };
+  const frame = (now) => {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    if (drag) {
+      // segue il dito
+    } else if (goal !== null) {
+      const d = goal - x, k = 1 - Math.pow(0.0005, dt);
+      x += d * k;
+      if (Math.abs(d) < 0.5) { x = goal; goal = null; }
+    } else if (Math.abs(vel) > 5) {
+      x += vel * dt; vel *= Math.pow(0.05, dt); // lancio che rallenta
+    } else if (!hover) x += speed * dt;
+    if (goal === null) wrap();
+    track.style.transform = `translate3d(${-x}px,0,0)`;
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
+  view.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+  view.addEventListener("pointerleave", () => { hover = false; });
+  view.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag = { id: e.pointerId, sx: e.clientX, x0: x, t: performance.now(), px: e.clientX, moved: false };
+    goal = null; vel = 0;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; band.classList.add("dragging"); try { view.setPointerCapture(e.pointerId); } catch {} }
+    if (!drag.moved) return;
+    const now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+    vel = -(e.clientX - drag.px) / dt;
+    drag.t = now; drag.px = e.clientX;
+    x = drag.x0 - dx;
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved || performance.now() - drag.t > 120) vel = 0;
+    drag = null; band.classList.remove("dragging");
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
+  band.querySelectorAll(".band-btn").forEach((b) => b.addEventListener("click", () => {
+    const step = Math.min(view.clientWidth * 0.6, 700) * +b.dataset.dir;
+    vel = 0;
+    goal = (goal ?? x) + step;
+    if (goal < 0) { x += len; goal += len; }
+    start();
+  }));
+  measure();
+  new ResizeObserver(measure).observe(row);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : (cancelAnimationFrame(raf), raf = 0); }).observe(band);
+  document.addEventListener("visibilitychange", start);
+})();

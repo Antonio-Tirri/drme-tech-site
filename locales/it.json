@@ -92,7 +92,9 @@
     "finalEyebrow": "Il prossimo progetto",
     "finalTitle": "Accendiamo il tuo veicolo",
     "finalText": "Raccontaci cosa ti serve: ti rispondiamo con una prima valutazione tecnica e le tempistiche.",
-    "finalGame": "Oppure prova ad accendere un LED"
+    "finalGame": "Oppure prova ad accendere un LED",
+    "bandPrev": "Settori precedenti",
+    "bandNext": "Settori successivi"
   },
   "servizi": {
     "title": "Servizi",
@@ -101,6 +103,10 @@
       {
         "title": "Progettazione elettronica",
         "text": "Schede su misura per centraline, pannelli comandi, volanti, moduli luce e interfacce. Schematico, layout PCB multistrato, modelli 3D per l'integrazione meccanica, file di produzione e gestione dei prototipi."
+      },
+      {
+        "title": "Schede su misura per industria e prodotti",
+        "text": "Non solo veicoli: progettiamo schede custom per macchine e automazione industriale e per prodotti elettronici, come dispositivi indossabili e sensori che raccolgono e analizzano dati di movimento. Dall'idea al prototipo, fino alla piccola serie."
       },
       {
         "title": "Firmware embedded",
@@ -172,6 +178,12 @@
       },
       {
         "name": "Veicoli speciali ed elettrici"
+      },
+      {
+        "name": "Industria e automazione"
+      },
+      {
+        "name": "Prodotti elettronici e dispositivi smart"
       }
     ]
   },

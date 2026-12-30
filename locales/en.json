@@ -92,7 +92,9 @@
     "finalEyebrow": "Your next project",
     "finalTitle": "Let's power up your vehicle",
     "finalText": "Tell us what you need: we reply with a first technical assessment and a timeline.",
-    "finalGame": "Or try lighting an LED"
+    "finalGame": "Or try lighting an LED",
+    "bandPrev": "Previous sectors",
+    "bandNext": "Next sectors"
   },
   "servizi": {
     "title": "Services",
@@ -101,6 +103,10 @@
       {
         "title": "Electronic design",
         "text": "Custom boards for control units, switch panels, steering wheels, lighting modules and interfaces. Schematics, multilayer PCB layout, 3D models for mechanical integration, production files and prototype management."
+      },
+      {
+        "title": "Custom boards for industry and products",
+        "text": "Not just vehicles: we design custom boards for industrial machines and automation, and for electronic products such as wearables and sensors that capture and analyse motion data. From the idea to the prototype, up to small series."
       },
       {
         "title": "Embedded firmware",
@@ -172,6 +178,12 @@
       },
       {
         "name": "Special and electric vehicles"
+      },
+      {
+        "name": "Industry and automation"
+      },
+      {
+        "name": "Electronic products and smart devices"
       }
     ]
   },

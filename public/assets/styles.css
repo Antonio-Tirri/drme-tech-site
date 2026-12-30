@@ -379,8 +379,13 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 
 /* Fascia con i settori che scorre in orizzontale */
 .band { overflow: clip; padding-block: clamp(40px, 6vw, 72px); }
+.band-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.band-nav { display: flex; gap: 8px; }
+.band-nav[hidden] { display: none; }
+.band-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.band-btn:hover, .band-btn:focus-visible { border-color: var(--blue); box-shadow: 0 0 12px -2px var(--led-glow); }
 .band-track { display: flex; width: max-content; margin-top: 8px; }
-.band-row { list-style: none; margin: 0; padding: 0; display: flex; white-space: nowrap; font-size: clamp(30px, 5.5vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.band-row { list-style: none; margin: 0; padding: 0; display: flex; white-space: nowrap; font-size: clamp(38px, 6.9vw, 95px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
 .band-row li { display: inline-flex; align-items: center; }
 /* Pallino prima di ogni voce, così il giro si ricollega senza stacchi. */
 .band-row li::before { content: ""; width: .2em; height: .2em; margin: 0 .55em; border-radius: 50%; background: var(--blue); box-shadow: 0 0 14px var(--led-glow); flex: none; }
@@ -390,13 +395,18 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 .band-track { flex-wrap: wrap; width: auto; padding-inline: 16px; }
 .band-row { flex-wrap: wrap; white-space: normal; row-gap: .2em; }
 @media (prefers-reduced-motion: no-preference) {
-  .band-track { flex-wrap: nowrap; width: max-content; padding-inline: 0; animation: marquee var(--band-time, 100s) linear infinite; }
+  .band-track { flex-wrap: nowrap; width: max-content; padding-inline: 0; animation: marquee var(--band-time, 125s) linear infinite; }
   .band-row { flex-wrap: nowrap; white-space: nowrap; }
   .band-copy { display: flex; }
   .band:hover .band-track { animation-play-state: paused; }
+  /* Con JavaScript la fascia la muove lo script: si può trascinare e spostare con le frecce. */
+  .band.live .band-track { animation: none; will-change: transform; }
+  .band.live .band-view { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .band.live.dragging .band-view { cursor: grabbing; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
-  .band { --band-time: 55s; }
+  .band { --band-time: 70s; }
+  .band-btn { width: 40px; height: 40px; font-size: 24px; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
