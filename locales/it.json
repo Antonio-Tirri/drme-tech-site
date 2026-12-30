@@ -31,7 +31,7 @@
       {
         "n": "01",
         "title": "PCB",
-        "text": "Schematico e layout in KiCad, modelli 3D per la meccanica, prototipi e piccole produzioni."
+        "text": "Schematico e layout multistrato in KiCad, modelli 3D per la meccanica, prototipi e piccole produzioni."
       },
       {
         "n": "02",
@@ -92,7 +92,13 @@
     "finalEyebrow": "Il prossimo progetto",
     "finalTitle": "Accendiamo il tuo veicolo",
     "finalText": "Raccontaci cosa ti serve: ti rispondiamo con una prima valutazione tecnica e le tempistiche.",
-    "finalGame": "Oppure prova ad accendere un LED"
+    "finalGame": "Oppure prova ad accendere un LED",
+    "pcbLayers": {
+      "top": "L1 · Segnali e componenti",
+      "gnd": "L2 · Massa",
+      "pwr": "L3 · Alimentazione",
+      "bottom": "L4 · Segnali"
+    }
   },
   "servizi": {
     "title": "Servizi",
