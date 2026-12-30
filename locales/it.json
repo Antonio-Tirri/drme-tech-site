@@ -56,15 +56,17 @@
     ],
     "carEyebrow": "Dentro il veicolo",
     "carTitle": "L'elettronica che collega tutto",
-    "carText": "Scorri la pagina: centraline, reti e cablaggi si accendono uno alla volta, fino ai fari e alle luci posteriori.",
+    "carText": "Scorri: la supercar gira su se stessa e rete CAN, centralina, quadro strumenti, volante, fari, telecamere e luci posteriori si accendono uno alla volta.",
     "carLabels": {
+      "bus": "Rete CAN",
       "ecu": "Centralina",
-      "dash": "Quadro comandi",
-      "front": "Luci anteriori",
-      "rear": "Luci posteriori",
-      "bus": "Rete CAN"
+      "cluster": "Quadro strumenti",
+      "wheel": "Volante",
+      "front": "Fari anteriori",
+      "camera": "Telecamere",
+      "rear": "Luci posteriori"
     },
-    "carAlt": "Concept car sportiva con centraline, rete CAN, fari e luci posteriori collegati dal cablaggio",
+    "carAlt": "Supercar in 3D disegnata a linee tratteggiate, con cablaggi colorati che collegano centralina, rete CAN, quadro strumenti, volante, fari, telecamere e luci posteriori",
     "processEyebrow": "Processo",
     "processTitle": "Dal brief alla strada",
     "processLink": "Come lavoriamo",

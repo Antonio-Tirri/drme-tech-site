@@ -7,7 +7,7 @@
 //   4. lo stesso, simulando un foglio di stile vecchio/assente in cache
 //   5. "riduci movimento": nessuna animazione in corso
 //   6. tutti i file /assets/ referenziati rispondono 200
-//   7. home: la scheda si monta scorrendo; con riduci movimento resta statica e completa
+//   7. home: la scheda si monta e la supercar si accende scorrendo; con riduci movimento restano ferme e complete
 //   8. schermata d'ingresso: appare alla prima visita, si chiude con un'azione qualsiasi (clic, tasti, rotella, trascinamento), non riappare nella sessione
 // Esce con codice 1 se un controllo fallisce.
 const http = require("node:http");
@@ -155,6 +155,32 @@ async function heroHeights(page) {
     }
   }
 
+  // Supercar 3D: disegnata, a fine sezione tutti i componenti accesi; con riduci movimento ferma e accesa.
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    for (const vp of VIEWPORTS) {
+      const where = `supercar (${reducedMotion}, ${vp.width}px)`;
+      const ctx = await browser.newContext({ viewport: vp, reducedMotion });
+      await ctx.addInitScript(() => sessionStorage.setItem("drme-ingresso", "1"));
+      const page = await ctx.newPage();
+      await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+      await page.goto(base + "/", { waitUntil: "load" });
+      const st = await page.evaluate(async () => {
+        const sec = document.querySelector("[data-supercar]");
+        const r = sec.getBoundingClientRect();
+        scrollTo(0, scrollY + r.top + r.height - innerHeight - 2);
+        await new Promise((res) => setTimeout(res, 2500));
+        const tags = [...sec.querySelectorAll(".car-tags li")];
+        return { drawn: sec.querySelector(".car-stage").classList.contains("drawn"), armed: sec.classList.contains("armed"),
+          on: tags.filter((t) => t.classList.contains("on")).length, n: tags.length, sw: document.documentElement.scrollWidth };
+      });
+      if (!st.drawn) fail(where, "l'auto non è disegnata");
+      if (reducedMotion === "reduce" && st.armed) fail(where, "animazione attiva con riduci movimento");
+      if (st.on !== st.n) fail(where, `componenti accesi a fine sezione: ${st.on} su ${st.n}`);
+      if (st.sw > vp.width) fail(where, `scorrimento orizzontale: ${st.sw} px`);
+      await ctx.close();
+    }
+  }
+
   // Schermata d'ingresso.
   for (const reducedMotion of ["no-preference", "reduce"]) {
     const where = `ingresso (${reducedMotion})`;
@@ -209,5 +235,5 @@ async function heroHeights(page) {
     console.error(`Controllo FALLITO (${failures.length}):\n${failures.join("\n")}`);
     process.exit(1);
   }
-  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, home a scorrimento, schermata d'ingresso.`);
+  console.log(`Controllo ok: ${PAGES.length} pagine × ${VIEWPORTS.length} larghezze, CSS assente, riduci movimento, home a scorrimento, supercar, schermata d'ingresso.`);
 })().catch((e) => { console.error(e); process.exit(1); });
