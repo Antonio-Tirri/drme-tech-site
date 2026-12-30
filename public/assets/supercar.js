@@ -158,7 +158,9 @@
     const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
     for (const v of [a, b, c]) { nrm[v] += n[0]; nrm[v + 1] += n[1]; nrm[v + 2] += n[2]; }
   }
-  // Le facce del corpo sono avvolte verso l'interno: le normali si girano nello shader solo se servono.
+  // Verso delle facce del corpo: serve per disegnare prima l'interno e poi l'esterno della carrozzeria trasparente.
+  const topV = 50 * (2 * M) + M, OUT_CCW = nrm[topV * 3 + 1] > 0;
+  const SEE = 0.22; // trasparenza della carrozzeria vista di fronte (0 = invisibile, 1 = piena)
 
   // ---------- Componenti e cablaggi, nell'ordine in cui si accendono ----------
   const circle = (cx, cy, cz, r, n = 22) => {
@@ -195,7 +197,7 @@ uniform mat4 uMVP;uniform mat4 uM;varying vec3 vW;varying vec3 vN;varying vec3 v
 void main(){vO=aP;vU=aU;vW=(uM*vec4(aP,1.)).xyz;vN=mat3(uM)*aN;gl_Position=uMVP*vec4(aP,1.);}`;
   const FS = `precision mediump float;
 varying vec3 vW;varying vec3 vN;varying vec3 vO;varying vec2 vU;
-uniform vec3 uEye;uniform vec3 uPaint;uniform vec3 uPaintHi;uniform vec3 uHead;uniform vec3 uRed;uniform float uFront;uniform float uRear;
+uniform vec3 uEye;uniform vec3 uPaint;uniform vec3 uPaintHi;uniform vec3 uHead;uniform vec3 uRed;uniform float uFront;uniform float uRear;uniform float uSee;
 float band(float a,float b,float x){return step(a,x)*step(x,b);}
 void main(){
  vec3 N=normalize(vN);vec3 V=normalize(uEye-vW);if(dot(N,V)<0.)N=-N;
@@ -204,7 +206,7 @@ void main(){
  vec3 R=reflect(-V,N);
  float fr=0.04+0.96*pow(1.-nv,5.);
  vec3 env=mix(vec3(0.01,0.015,0.03),vec3(0.35,0.5,0.8),smoothstep(-0.05,0.6,R.y))+vec3(1.)*exp(-pow((R.y-0.12)*9.,2.))*0.55;
- float m=vU.y;float u=vU.x;float x=vO.x;vec3 c;
+ float head=0.,tail=0.;float m=vU.y;float u=vU.x;float x=vO.x;vec3 c;float a=1.;
  if(m>1.5){
   if(m<2.5){c=vec3(0.02)+vec3(0.06)*nl+env*0.04;}
   else if(m<3.5){c=vec3(0.18,0.21,0.27)*(0.25+0.75*nl)+env*0.5*(0.3+fr)+vec3(1.)*pow(nh,40.)*0.6;}
@@ -220,8 +222,8 @@ void main(){
   float under=1.-step(0.2,u);
   float skirt=band(0.2,0.27,u)*band(-1.0,1.05,x);
   float intake=band(0.3,0.47,u)*band(0.72,1.12,x);
-  float head=band(0.46,0.55,u)*step(x,-2.12)*band(0.42,0.8,abs(vO.z));
-  float tail=band(0.43,0.5,u)*step(2.26,x);
+  head=band(0.46,0.55,u)*step(x,-2.12)*band(0.42,0.8,abs(vO.z));
+  tail=band(0.43,0.5,u)*step(2.26,x);
   float grille=band(0.18,0.34,u)*step(x,-2.15);
   vec3 paint=mix(uPaint,uPaintHi,0.04+0.6*nl*nl)+env*(0.1+0.9*fr)*0.85+vec3(1.)*pow(nh,160.)*0.7;
   vec3 gl=vec3(0.008,0.012,0.02)+env*(0.1+0.9*fr)*0.8+vec3(1.)*pow(nh,200.)*0.6;
@@ -231,7 +233,13 @@ void main(){
   c=mix(c,mix(vec3(0.03,0.04,0.06)+env*0.3,uHead,uFront),head);
   c=mix(c,mix(vec3(0.18,0.03,0.05),uRed*1.4,uRear),tail);
  }
- gl_FragColor=vec4(c,1.);
+ if(m<1.5){
+  // Carrozzeria in trasparenza: quasi invisibile di fronte, più piena sui bordi (effetto vetro)
+  float edge=pow(1.-nv,2.);
+  a=mix(uSee,0.95,edge);
+  a=max(a,max(head*uFront,tail*uRear));
+ }
+ gl_FragColor=vec4(c*a,a);
 }`;
   const SVS = `attribute vec2 aQ;uniform mat4 uMVP;varying vec2 vQ;void main(){vQ=aQ;gl_Position=uMVP*vec4(aQ.x*2.9,0.002,aQ.y*1.6,1.);}`;
   const SFS = `precision mediump float;varying vec2 vQ;void main(){float d=length(vQ);float a=0.75*(1.-smoothstep(0.25,1.,d));gl_FragColor=vec4(0.,0.,0.,a);}`;
@@ -312,7 +320,14 @@ void main(){
       gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0);
     }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i);
-    gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0);
+    gl.uniform1f(U("uSee"), SEE);
+    // Prima ruote e pezzi pieni, poi la carrozzeria trasparente: lato lontano, poi lato vicino.
+    gl.drawElements(gl.TRIANGLES, nIdx - BODY_END, gl.UNSIGNED_SHORT, BODY_END * 2);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.enable(gl.CULL_FACE); gl.frontFace(OUT_CCW ? gl.CCW : gl.CW);
+    gl.cullFace(gl.FRONT); gl.drawElements(gl.TRIANGLES, BODY_END, gl.UNSIGNED_SHORT, 0);
+    gl.cullFace(gl.BACK); gl.drawElements(gl.TRIANGLES, BODY_END, gl.UNSIGNED_SHORT, 0);
+    gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND);
   }
 
   function polyline(pts, color, width, dash, offset = 0, alpha = 1) {
