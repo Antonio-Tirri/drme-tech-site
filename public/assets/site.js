@@ -45,41 +45,6 @@ document.querySelectorAll("[data-timeline]").forEach((tl) => {
   io.observe(tl);
 });
 
-// Scia luminosa del cursore (solo mouse, solo se il movimento è consentito).
-if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const cv = document.createElement("canvas");
-  cv.className = "trail";
-  cv.setAttribute("aria-hidden", "true");
-  document.body.append(cv);
-  const cx = cv.getContext("2d");
-  const rgb = getComputedStyle(document.documentElement).getPropertyValue("--trail").trim() || "24, 119, 242";
-  let pts = [], raf = 0, dpr = 1;
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  size();
-  addEventListener("resize", size);
-  const frame = () => {
-    cx.clearRect(0, 0, innerWidth, innerHeight);
-    pts.forEach((p) => (p.a -= 0.05));
-    pts = pts.filter((p) => p.a > 0);
-    cx.lineWidth = 2; cx.lineCap = "round";
-    for (let i = 1; i < pts.length; i++) {
-      cx.strokeStyle = `rgba(${rgb}, ${pts[i].a * 0.8})`;
-      cx.beginPath(); cx.moveTo(pts[i - 1].x, pts[i - 1].y); cx.lineTo(pts[i].x, pts[i].y); cx.stroke();
-    }
-    raf = pts.length ? requestAnimationFrame(frame) : 0;
-  };
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    pts.push({ x: e.clientX, y: e.clientY, a: 1 });
-    if (pts.length > 40) pts.shift();
-    if (!raf) raf = requestAnimationFrame(frame);
-  }, { passive: true });
-}
-
 // Form contatti: compone un'email nel programma di posta del visitatore (il sito non salva né invia dati).
 document.querySelectorAll("form[data-mailto]").forEach((f) => {
   f.addEventListener("submit", (e) => {
