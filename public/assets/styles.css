@@ -51,6 +51,12 @@
   --paint-end: rgba(255, 59, 71, 0.12);
   --car-hi: #4c6a99;
   --car-wire: #7d9fd6;
+  --paint-base: #0c1730;
+  --paint-hi: #4f84dc;
+  --glass: #03060c;
+  --spec: #dde9ff;
+  --tire: #05070b;
+  --rim: #5a6b88;
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
