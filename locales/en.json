@@ -56,15 +56,17 @@
     ],
     "carEyebrow": "Inside the vehicle",
     "carTitle": "The electronics that connect everything",
-    "carText": "Scroll down: control units, networks and harnesses light up one by one, all the way to the headlights and tail lights.",
+    "carText": "Scroll: the supercar turns around while the CAN bus, control unit, instrument cluster, steering wheel, headlights, cameras and tail lights light up one by one.",
     "carLabels": {
+      "bus": "CAN bus",
       "ecu": "Control unit",
-      "dash": "Switch panel",
-      "front": "Front lights",
-      "rear": "Rear lights",
-      "bus": "CAN network"
+      "cluster": "Instrument cluster",
+      "wheel": "Steering wheel",
+      "front": "Headlights",
+      "camera": "Cameras",
+      "rear": "Tail lights"
     },
-    "carAlt": "Sports concept car with control units, CAN network, headlights and tail lights connected by the harness",
+    "carAlt": "3D supercar drawn in dashed lines, with colored harnesses connecting the control unit, CAN bus, instrument cluster, steering wheel, headlights, cameras and tail lights",
     "processEyebrow": "Process",
     "processTitle": "From brief to road",
     "processLink": "How we work",
