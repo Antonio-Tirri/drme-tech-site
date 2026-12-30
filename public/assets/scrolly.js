@@ -107,19 +107,6 @@
     }, 0.1);
   }
 
-  // Fascia dei settori: le due righe scorrono in versi opposti.
-  const band = document.querySelector("[data-band]");
-  if (band) {
-    band.classList.add("armed");
-    const [r1, r2] = band.querySelectorAll(".band-row");
-    add(band, (r) => clamp((vh() - r.top) / (vh() + r.height)), (k) => {
-      const w1 = Math.max(0, r1.scrollWidth - band.clientWidth + 32);
-      const w2 = Math.max(0, r2.scrollWidth - band.clientWidth + 32);
-      r1.style.setProperty("--x", (-k * w1).toFixed(1) + "px");
-      r2.style.setProperty("--x", (-(1 - k) * w2).toFixed(1) + "px");
-    });
-  }
-
   // Sezioni che si aprono a tutto schermo entrando.
   document.querySelectorAll("[data-reveal]").forEach((sec) => {
     sec.classList.add("armed");

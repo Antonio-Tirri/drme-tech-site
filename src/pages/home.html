@@ -7,13 +7,17 @@
   <a class="scroll-cue" href="#scheda"><span>{{home.scrollHint}}</span></a>
 </div></section>
 
-<section class="band" data-band aria-labelledby="settori">
+<section class="band" aria-labelledby="settori">
   <div class="wrap"><p class="eyebrow" id="settori">{{metodo.sectorsTitle}}</p></div>
-  <ul class="band-row">
-    {{#each metodo.sectors}}<li>{{.name}}</li>{{/each}}
-  </ul>
-  <div class="band-row band-row-2" aria-hidden="true">
-    {{#each metodo.sectors}}<span>{{.name}}</span>{{/each}}
+  <!-- Una sola riga che scorre piano da sola, sempre alla stessa velocità (non legata allo scroll).
+       La seconda copia serve solo a far ripartire il giro senza stacchi. -->
+  <div class="band-track">
+    <ul class="band-row">
+      {{#each metodo.sectors}}<li>{{.name}}</li>{{/each}}
+    </ul>
+    <ul class="band-row band-copy" aria-hidden="true">
+      {{#each metodo.sectors}}<li>{{.name}}</li>{{/each}}
+    </ul>
   </div>
 </section>
 
