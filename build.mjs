@@ -12,12 +12,17 @@ const SITE = { url: "https://www.drme.tech" };
 
 // Lingue: la prima è la predefinita e sta in "/", le altre in "/<lang>/".
 const LANGS = ["it", "en"];
-// Pagine: slug "" = home. L'ordine è quello del menu.
+// Pagine: slug "" = home. L'ordine è quello del menu. Con "parent" la pagina non sta nel menu: evidenzia la voce madre.
 const PAGES = [
   { key: "home", slug: "" },
   { key: "servizi", slug: "servizi" },
   { key: "metodo", slug: "metodo" },
   { key: "gioco", slug: "gioco" },
+  { key: "led", slug: "gioco/accendi-il-led", parent: "gioco" },
+  { key: "guasto", slug: "gioco/trova-il-guasto", parent: "gioco" },
+  { key: "scheda", slug: "gioco/sbroglia-la-scheda", parent: "gioco" },
+  { key: "can", slug: "gioco/decodifica-il-can", parent: "gioco" },
+  { key: "luci", slug: "gioco/anima-le-luci", parent: "gioco" },
   { key: "contatti", slug: "contatti" },
 ];
 
@@ -25,6 +30,10 @@ const ICONS = {
   chip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>',
   code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
   wave: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h3l3-9 4 12 3-8h5"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0l-.5 3h-6z"/></svg>',
+  probe: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="11" height="14" rx="2"/><path d="M6 7h5M8.500 17v2a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-6M19.500 13V6M18 10h3"/></svg>',
+  route: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M7 5h4v6l4 4v4h2M17 5h-2v3M7 19h3v-4"/></svg>',
+  lights: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20l-2 7H4z"/><path d="M7 12v1M12 12v1M17 12v1"/></svg>',
 };
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -40,6 +49,7 @@ function get(obj, path) {
 //   {{.campo}}         campo dell'elemento corrente dentro #each
 //   {{#each a.b}}…{{/each}}
 //   {{{svg .icon}}}    icona SVG
+//   {{{json a.b}}}     testi in JSON per gli script della pagina
 function render(tpl, data, where) {
   tpl = tpl.replace(/\{\{#each ([\w.]+)\}\}([\s\S]*?)\{\{\/each\}\}/g, (_, path, inner) => {
     const list = get(data, path);
@@ -61,6 +71,7 @@ function fill(tpl, data, item, where) {
       if (!ICONS[name]) throw new Error(`${where}: icona sconosciuta "${name}"`);
       return ICONS[name];
     })
+    .replace(/\{\{\{json ([\w.]+)\}\}\}/g, (_, p) => JSON.stringify(val(p)).replace(/</g, "\\u003c"))
     .replace(/\{\{\{([\w.]+)\}\}\}/g, (_, p) => String(val(p)))
     .replace(/\{\{([\w.]+)\}\}/g, (_, p) => esc(val(p)));
 }
@@ -104,8 +115,8 @@ for (const lang of LANGS) {
   const alt = LANGS.find((l) => l !== lang);
   for (const pg of PAGES) {
     const where = `${lang}/${pg.key}`;
-    const nav = PAGES.map((p) => {
-      const cur = p.key === pg.key ? ' aria-current="page" class="on"' : "";
+    const nav = PAGES.filter((p) => !p.parent).map((p) => {
+      const cur = p.key === pg.key ? ' aria-current="page" class="on"' : p.key === pg.parent ? ' aria-current="true" class="on"' : "";
       return `<a href="${href(lang, p.slug)}"${cur}>${esc(t.nav[p.key])}</a>`;
     }).join("");
     const title = pg.key === "home"

@@ -18,7 +18,7 @@
     "servizi": "Services",
     "metodo": "How we work",
     "contatti": "Contact",
-    "gioco": "Game"
+    "gioco": "Games"
   },
   "home": {
     "title": "Custom electronics for one-of-a-kind vehicles",
@@ -216,6 +216,44 @@
     }
   },
   "gioco": {
+    "title": "Games",
+    "description": "Five small games about vehicle electronics: logic gates, fault finding, board routing, CAN messages and tail light animations.",
+    "lead": "Five small games taken from our everyday work. They run in the browser, on your phone too, and you don't need to know electronics.",
+    "play": "Play",
+    "items": [
+      {
+        "slug": "accendi-il-led",
+        "icon": "bulb",
+        "title": "Light the LED",
+        "text": "Logic gates and switches: find the combination that gets the signal to the LED."
+      },
+      {
+        "slug": "trova-il-guasto",
+        "icon": "probe",
+        "title": "Find the fault",
+        "text": "A light won't turn on. Measure with the multimeter and work out which part is broken."
+      },
+      {
+        "slug": "sbroglia-la-scheda",
+        "icon": "route",
+        "title": "Route the board",
+        "text": "Connect the pads with tracks, without crossings. Then the second layer arrives."
+      },
+      {
+        "slug": "decodifica-il-can",
+        "icon": "wave",
+        "title": "Decode the CAN",
+        "text": "Press the controls, watch the messages and find the byte that changes."
+      },
+      {
+        "slug": "anima-le-luci",
+        "icon": "lights",
+        "title": "Animate the lights",
+        "text": "Watch the tail light animation and rebuild it step by step."
+      }
+    ]
+  },
+  "led": {
     "title": "Light the LED",
     "description": "A small electronics game: flip the right switches and light the LED through AND, OR, XOR and NOT logic gates.",
     "lead": "One circuit, a few logic gates, an LED that's off. Flip the right switches and light it in as few moves as possible.",
@@ -258,6 +296,196 @@
     ],
     "outro": "In our projects the same logic runs in ECU firmware: commands, interlocks and safety checks.",
     "cta": "Let's talk about your project"
+  },
+  "giochi": {
+    "back": "All games",
+    "level": "Level {n}",
+    "next": "Next level",
+    "reset": "Restart level",
+    "howTitle": "How to play",
+    "cta": "Let's talk about your project"
+  },
+  "guasto": {
+    "title": "Find the fault",
+    "description": "A fault-finding game: measure voltages with the multimeter and find the broken fuse, wire or ground.",
+    "lead": "One single part of the circuit is broken. Tap the round points to measure the voltage, then tap the part you think is faulty and repair it.",
+    "outro": "It is the same method we use on the vehicle: measure, split the circuit, reach the fault without taking everything apart.",
+    "rules": [
+      {
+        "name": "12.6 V",
+        "text": "Power gets from the battery to that point: the fault is further on."
+      },
+      {
+        "name": "0 V",
+        "text": "Before the lamp, it means the fault is further back. After the lamp, it is the right value."
+      },
+      {
+        "name": "Ground",
+        "text": "If you also read 12.6 V after the lamp, the return path to ground is broken."
+      },
+      {
+        "name": "Lamp",
+        "text": "12.6 V before, 0 V after, but it is off: the lamp itself has blown."
+      }
+    ],
+    "ui": {
+      "measures": "Measurements: {n}",
+      "target": "Target: {n}",
+      "alt": "Wiring diagram for level {n}",
+      "meter": "Multimeter",
+      "meterIdle": "Tap a round point",
+      "point": "Test point {n}",
+      "pointRead": "Test point {n}: {v} V",
+      "allOff": "All the lights are off. Where is the fault?",
+      "oneOff": "The light is off. Where is the fault?",
+      "someOff": "Not working: {names}. Where is the fault?",
+      "lamps": [
+        "left light",
+        "right light",
+        "plate light"
+      ],
+      "types": {
+        "wire": "Wire {n}",
+        "fuse": "Fuse {n}",
+        "switch": "Switch {n}",
+        "conn": "Connector {n}",
+        "lamp": "Lamp {n}",
+        "ground": "Ground {n}"
+      },
+      "pick": "Tap the faulty part",
+      "repair": "Repair: {name}",
+      "wrong": "{name}: this one is fine. It counts as a measurement.",
+      "perfect": "Found it: {name}. Measurements: {n}, target reached.",
+      "solved": "Found it: {name}. Measurements: {n}, the target was {m}.",
+      "battery": "Battery"
+    }
+  },
+  "scheda": {
+    "title": "Route the board",
+    "description": "A circuit board routing game: connect the pads with the same number without crossings, on two layers too.",
+    "lead": "Connect the pads with the same number by dragging from one to the other. Tracks cannot cross. The shorter, the better.",
+    "outro": "Our boards have hundreds of tracks and four or more layers. The reasoning is the same.",
+    "rules": [
+      {
+        "name": "Track",
+        "text": "Start from a pad and drag to the one with the same number. Tap the pad again to redo it."
+      },
+      {
+        "name": "Holes",
+        "text": "The dark circles are mounting holes: no track can go through them."
+      },
+      {
+        "name": "Two layers",
+        "text": "From level 5 you can switch layer. Bottom tracks are dashed and can pass under the top ones."
+      },
+      {
+        "name": "Via",
+        "text": "Switch layer and continue an unfinished track to create a via: the hole that joins the two layers. It adds 1 to the length."
+      }
+    ],
+    "ui": {
+      "length": "Length: {n}",
+      "target": "Target: {n}",
+      "alt": "Board for level {n}. Arrow keys to move, Enter to start or drop a track, L to switch layer.",
+      "layer": "Layer: {name}",
+      "top": "top",
+      "bottom": "bottom",
+      "start": "Connected: {n} of {m}",
+      "blocked": "No way through here.",
+      "perfect": "Board routed: target reached with length {n}.",
+      "solved": "Board routed. Length {n}, the target was {m}."
+    }
+  },
+  "can": {
+    "title": "Decode the CAN",
+    "description": "A CAN bus decoding game: press the vehicle controls and find the byte and the bit that change.",
+    "lead": "Each row is a message travelling on the vehicle network. Use the controls, watch what changes and tap the right byte.",
+    "outro": "We do the same with production control units when a special project has to talk to them.",
+    "rules": [
+      {
+        "name": "Message",
+        "text": "The first number is the identifier. The bytes follow, written in hexadecimal."
+      },
+      {
+        "name": "Noise",
+        "text": "Counters and sensors change on their own, even if you touch nothing. Don't be fooled."
+      },
+      {
+        "name": "Try again",
+        "text": "A byte that changes with every control is not the one you want: compare more than one."
+      },
+      {
+        "name": "Bit",
+        "text": "From level 5 several controls share the same byte: you have to find the bit too."
+      }
+    ],
+    "ui": {
+      "found": "Found: {n} of {m}",
+      "errors": "Mistakes: {n}",
+      "table": "Messages on the CAN bus",
+      "cell": "Message {id}, byte {n}:",
+      "controls": "Controls",
+      "cmds": [
+        "Indicator",
+        "Headlights",
+        "Horn",
+        "Brake",
+        "Wipers",
+        "Reverse"
+      ],
+      "askByte": "{cmd}: which byte changes?",
+      "askBit": "{cmd}: right byte. Now, which bit?",
+      "bit": "Bit {n}:",
+      "wrongByte": "Not that byte. {cmd}: try again.",
+      "wrongBit": "Not that bit. {cmd}: try again.",
+      "perfect": "Network decoded with no mistakes.",
+      "solved": "Network decoded. Mistakes: {n}."
+    }
+  },
+  "luci": {
+    "title": "Animate the lights",
+    "description": "A light animation game: watch the tail light and rebuild the LED sequence step by step.",
+    "lead": "The tail light at the top repeats an animation. Rebuild it in the grid: each row is a step, each column an LED.",
+    "outro": "The tail light animations we design start like this: a sequence of steps, written in firmware.",
+    "rules": [
+      {
+        "name": "Watch",
+        "text": "Pause it or move forward one step at a time. The highlighted row is the current step."
+      },
+      {
+        "name": "Switch on",
+        "text": "Tap a box to turn the LED on in that step, tap it again to turn it off."
+      },
+      {
+        "name": "Two colours",
+        "text": "From level 4 there are amber LEDs too: one tap for red, two for amber."
+      },
+      {
+        "name": "Compare",
+        "text": "The second tail light shows your animation, in sync with the original."
+      }
+    ],
+    "ui": {
+      "edits": "Taps: {n}",
+      "best": "Minimum: {n}",
+      "right": "Correct steps: {n} of {m}",
+      "target": "Original",
+      "mine": "Yours",
+      "play": "Play",
+      "pause": "Pause",
+      "step": "Next step",
+      "slow": "Slow down",
+      "grid": "Animation grid",
+      "cell": "Step {t}, LED {n}: {s}",
+      "states": [
+        "off",
+        "red",
+        "amber"
+      ],
+      "now": "Original, step {t}: {s}",
+      "perfect": "Identical animation, with the minimum number of taps.",
+      "solved": "Identical animation in {n} taps. The minimum was {m}."
+    }
   },
   "footer": {
     "copy": "© 2026 drme.tech · Custom electronics for one-of-a-kind vehicles"

@@ -18,7 +18,7 @@
     "servizi": "Servizi",
     "metodo": "Come lavoriamo",
     "contatti": "Contatti",
-    "gioco": "Gioco"
+    "gioco": "Giochi"
   },
   "home": {
     "title": "Elettronica su misura per veicoli unici",
@@ -216,6 +216,44 @@
     }
   },
   "gioco": {
+    "title": "Giochi",
+    "description": "Cinque piccoli giochi di elettronica per veicoli: porte logiche, ricerca guasti, piste su scheda, messaggi CAN e animazioni dei fanali.",
+    "lead": "Cinque piccoli giochi presi dal nostro lavoro di tutti i giorni. Si gioca dal browser, anche dal telefono, e non serve sapere di elettronica.",
+    "play": "Gioca",
+    "items": [
+      {
+        "slug": "accendi-il-led",
+        "icon": "bulb",
+        "title": "Accendi il LED",
+        "text": "Porte logiche e interruttori: trova la combinazione che porta il segnale al LED."
+      },
+      {
+        "slug": "trova-il-guasto",
+        "icon": "probe",
+        "title": "Trova il guasto",
+        "text": "Una luce non si accende. Misura con il tester e scopri quale pezzo è interrotto."
+      },
+      {
+        "slug": "sbroglia-la-scheda",
+        "icon": "route",
+        "title": "Sbroglia la scheda",
+        "text": "Collega le piazzole con le piste, senza incroci. Poi arriva il secondo strato."
+      },
+      {
+        "slug": "decodifica-il-can",
+        "icon": "wave",
+        "title": "Decodifica il CAN",
+        "text": "Premi i comandi, guarda i messaggi e trova il byte che cambia."
+      },
+      {
+        "slug": "anima-le-luci",
+        "icon": "lights",
+        "title": "Anima le luci",
+        "text": "Osserva l'animazione del fanale e ricostruiscila passo per passo."
+      }
+    ]
+  },
+  "led": {
     "title": "Accendi il LED",
     "description": "Un piccolo gioco di elettronica: azzecca gli interruttori giusti e accendi il LED attraverso porte logiche AND, OR, XOR e NOT.",
     "lead": "Un circuito, qualche porta logica, un LED spento. Azzecca gli interruttori giusti e accendilo con meno mosse possibile.",
@@ -258,6 +296,196 @@
     ],
     "outro": "Nei nostri progetti le stesse logiche girano nel firmware delle centraline: comandi, consensi e sicurezze.",
     "cta": "Parliamo del tuo progetto"
+  },
+  "giochi": {
+    "back": "Tutti i giochi",
+    "level": "Livello {n}",
+    "next": "Livello successivo",
+    "reset": "Ricomincia il livello",
+    "howTitle": "Come si gioca",
+    "cta": "Parliamo del tuo progetto"
+  },
+  "guasto": {
+    "title": "Trova il guasto",
+    "description": "Gioco di ricerca guasti: misura le tensioni con il tester e trova il fusibile, il filo o la massa interrotta.",
+    "lead": "Nel circuito c'è un solo pezzo interrotto. Tocca i punti tondi per misurare la tensione, poi tocca il pezzo che secondo te è guasto e riparalo.",
+    "outro": "È lo stesso metodo che usiamo sul veicolo: misurare, dividere il circuito, arrivare al guasto senza smontare tutto.",
+    "rules": [
+      {
+        "name": "12,6 V",
+        "text": "La corrente arriva dalla batteria fino a quel punto: il guasto è più avanti."
+      },
+      {
+        "name": "0 V",
+        "text": "Prima della lampada vuol dire che il guasto è più indietro. Dopo la lampada è il valore giusto."
+      },
+      {
+        "name": "Massa",
+        "text": "Se leggi 12,6 V anche dopo la lampada, il ritorno verso la massa è interrotto."
+      },
+      {
+        "name": "Lampada",
+        "text": "12,6 V prima, 0 V dopo, ma è spenta: è bruciata la lampada."
+      }
+    ],
+    "ui": {
+      "measures": "Misure: {n}",
+      "target": "Obiettivo: {n}",
+      "alt": "Schema elettrico del livello {n}",
+      "meter": "Tester",
+      "meterIdle": "Tocca un punto tondo",
+      "point": "Punto di misura {n}",
+      "pointRead": "Punto di misura {n}: {v} V",
+      "allOff": "Le luci sono tutte spente. Dov'è il guasto?",
+      "oneOff": "La luce è spenta. Dov'è il guasto?",
+      "someOff": "Non si accende: {names}. Dov'è il guasto?",
+      "lamps": [
+        "luce sinistra",
+        "luce destra",
+        "luce targa"
+      ],
+      "types": {
+        "wire": "Filo {n}",
+        "fuse": "Fusibile {n}",
+        "switch": "Interruttore {n}",
+        "conn": "Connettore {n}",
+        "lamp": "Lampada {n}",
+        "ground": "Massa {n}"
+      },
+      "pick": "Tocca il pezzo guasto",
+      "repair": "Ripara: {name}",
+      "wrong": "{name}: è a posto. Vale come una misura.",
+      "perfect": "Trovato: {name}. Misure: {n}, obiettivo raggiunto.",
+      "solved": "Trovato: {name}. Misure: {n}, l'obiettivo era {m}.",
+      "battery": "Batteria"
+    }
+  },
+  "scheda": {
+    "title": "Sbroglia la scheda",
+    "description": "Gioco di piste su circuito stampato: collega le piazzole con lo stesso numero senza incroci, anche su due strati.",
+    "lead": "Collega le piazzole con lo stesso numero trascinando da una all'altra. Le piste non possono incrociarsi. Più corte sono, meglio è.",
+    "outro": "Nelle nostre schede le piste sono centinaia e gli strati anche quattro o più. Il ragionamento è lo stesso.",
+    "rules": [
+      {
+        "name": "Pista",
+        "text": "Parti da una piazzola e trascina fino a quella con lo stesso numero. Tocca di nuovo la piazzola per rifarla."
+      },
+      {
+        "name": "Fori",
+        "text": "I cerchi scuri sono i fori di fissaggio: nessuna pista può passarci."
+      },
+      {
+        "name": "Due strati",
+        "text": "Dal livello 5 puoi cambiare strato. Le piste sotto sono tratteggiate e possono passare sotto quelle sopra."
+      },
+      {
+        "name": "Via",
+        "text": "Se cambi strato e continui una pista a metà, nasce una via: il foro che collega i due strati. Vale 1 di lunghezza."
+      }
+    ],
+    "ui": {
+      "length": "Lunghezza: {n}",
+      "target": "Obiettivo: {n}",
+      "alt": "Scheda del livello {n}. Frecce per muoverti, Invio per iniziare o lasciare una pista, L per cambiare strato.",
+      "layer": "Strato: {name}",
+      "top": "sopra",
+      "bottom": "sotto",
+      "start": "Collegate: {n} di {m}",
+      "blocked": "Di qui non si passa.",
+      "perfect": "Scheda sbrogliata: obiettivo raggiunto con lunghezza {n}.",
+      "solved": "Scheda sbrogliata. Lunghezza {n}, l'obiettivo era {m}."
+    }
+  },
+  "can": {
+    "title": "Decodifica il CAN",
+    "description": "Gioco di decodifica della rete CAN: premi i comandi del veicolo e trova il byte e il bit che cambiano.",
+    "lead": "Ogni riga è un messaggio che viaggia sulla rete del veicolo. Aziona i comandi, guarda che cosa cambia e tocca il byte giusto.",
+    "outro": "Facciamo così anche con le centraline di serie, quando un progetto speciale deve parlare con loro.",
+    "rules": [
+      {
+        "name": "Messaggio",
+        "text": "Il primo numero è l'identificativo. Seguono i byte, scritti in esadecimale."
+      },
+      {
+        "name": "Rumore",
+        "text": "Contatori e sensori cambiano da soli, anche se non tocchi nulla. Non lasciarti ingannare."
+      },
+      {
+        "name": "Prova e riprova",
+        "text": "Un byte che cambia con tutti i comandi non è quello che cerchi: confrontane più di uno."
+      },
+      {
+        "name": "Bit",
+        "text": "Dal livello 5 più comandi stanno nello stesso byte: devi trovare anche il bit."
+      }
+    ],
+    "ui": {
+      "found": "Trovati: {n} di {m}",
+      "errors": "Errori: {n}",
+      "table": "Messaggi sulla rete CAN",
+      "cell": "Messaggio {id}, byte {n}:",
+      "controls": "Comandi",
+      "cmds": [
+        "Freccia",
+        "Fari",
+        "Clacson",
+        "Freno",
+        "Tergicristallo",
+        "Retromarcia"
+      ],
+      "askByte": "{cmd}: quale byte cambia?",
+      "askBit": "{cmd}: byte giusto. Ora quale bit?",
+      "bit": "Bit {n}:",
+      "wrongByte": "Non è quel byte. {cmd}: riprova.",
+      "wrongBit": "Non è quel bit. {cmd}: riprova.",
+      "perfect": "Rete decodificata senza errori.",
+      "solved": "Rete decodificata. Errori: {n}."
+    }
+  },
+  "luci": {
+    "title": "Anima le luci",
+    "description": "Gioco di animazioni luminose: osserva il fanale e ricostruisci la sequenza dei LED passo per passo.",
+    "lead": "Il fanale in alto ripete un'animazione. Ricostruiscila nella griglia: ogni riga è un passo, ogni colonna un LED.",
+    "outro": "Le animazioni dei fanali che progettiamo nascono così: una sequenza di passi, scritta nel firmware.",
+    "rules": [
+      {
+        "name": "Osserva",
+        "text": "Metti in pausa o avanza un passo alla volta. La riga evidenziata è il passo in corso."
+      },
+      {
+        "name": "Accendi",
+        "text": "Tocca una casella per accendere il LED in quel passo, toccala ancora per spegnerlo."
+      },
+      {
+        "name": "Due colori",
+        "text": "Dal livello 4 ci sono anche i LED ambra: un tocco per il rosso, due per l'ambra."
+      },
+      {
+        "name": "Confronta",
+        "text": "Il secondo fanale mostra la tua animazione, in sincrono con l'originale."
+      }
+    ],
+    "ui": {
+      "edits": "Tocchi: {n}",
+      "best": "Minimo: {n}",
+      "right": "Passi giusti: {n} di {m}",
+      "target": "Originale",
+      "mine": "La tua",
+      "play": "Avvia",
+      "pause": "Pausa",
+      "step": "Passo avanti",
+      "slow": "Rallenta",
+      "grid": "Griglia dell'animazione",
+      "cell": "Passo {t}, LED {n}: {s}",
+      "states": [
+        "spento",
+        "rosso",
+        "ambra"
+      ],
+      "now": "Passo {t} dell'originale: {s}",
+      "perfect": "Animazione identica, con il minimo dei tocchi.",
+      "solved": "Animazione identica in {n} tocchi. Il minimo era {m}."
+    }
   },
   "footer": {
     "copy": "© 2026 drme.tech · Elettronica su misura per veicoli unici"
