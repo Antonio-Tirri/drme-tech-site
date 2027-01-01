@@ -79,24 +79,37 @@
     setHdr();
     addEventListener("resize", setHdr);
     let shown = -1;
-    // Passo in cui compare ogni strato: 0 fondo, 1 piste (passo PCB), 2 componenti (firmware),
-    // 3 connettori e cavi (cablaggi), 4 rete CAN, 5 LED (integrazione).
-    const at = [-1, 0, 1, 2, 3, 4];
+    // Ogni strato ha data-at: il passo in cui compare (-1 = c'è da subito: ombra e livelli del circuito).
+    // Gli strati restano separati per tutti i passi, così si vede che la scheda è fatta di più livelli;
+    // all'ultimo passo si compattano. Solo trasformazioni e opacità: niente che costringa a ridisegnare.
+    const at = L.map((ly) => +ly.dataset.at);
+    const base = L.map((ly) => (ly.classList.contains("ly-shadow") ? -1 : 0));
+    let order = 0;
+    const idx = L.map((ly, i) => (base[i] < 0 ? -1 : order++));
+    rig.style.setProperty("--sc", "0.86");
+    const last = new Array(L.length).fill("");
+    const set = (el, i, z, a) => {
+      const key = z.toFixed(1) + "|" + a.toFixed(2);
+      if (key === last[i]) return;
+      last[i] = key;
+      el.style.transform = `translateZ(${z.toFixed(1)}px)`;
+      el.style.opacity = a.toFixed(2);
+    };
     add(asm, (r) => clamp(-r.top / Math.max(1, r.height - vh())), (k) => {
       const p = k * N; // 0..N
       const settle = ease(clamp(p - (N - 1))); // ultimo passo: la scheda si compatta
-      const spread = (narrow.matches ? 34 : 56) * (1 - settle);
+      const spread = (narrow.matches ? 30 : 50) * (1 - 0.88 * settle);
       L.forEach((ly, i) => {
-        const a = i === 0 ? 1 : ease(clamp((p - at[i]) / 0.7));
-        const z = i * spread + (1 - a) * 420 + i * 1.5;
-        ly.style.setProperty("--a", a.toFixed(3));
-        ly.style.setProperty("--z", z.toFixed(1) + "px");
+        if (idx[i] < 0) return;
+        const a = at[i] < 0 ? 1 : ease(clamp((p - at[i]) / 0.6));
+        set(ly, i, idx[i] * spread + (1 - a) * 360, a);
       });
       const draw = clamp(p / 0.9);
-      traces.forEach((t, i) => t.style.setProperty("--draw", clamp(draw * 1.6 - i * 0.08).toFixed(3)));
-      rig.style.setProperty("--rx", (58 - 26 * settle - p * 2).toFixed(2) + "deg");
-      rig.style.setProperty("--rz", (-34 + p * 4 + settle * 10).toFixed(2) + "deg");
-      rig.style.setProperty("--sc", (0.78 + 0.14 * clamp(p / N)).toFixed(3));
+      if (draw < 1 || traces[0].style.getPropertyValue("--draw") !== "1.000") {
+        traces.forEach((t, i) => t.style.setProperty("--draw", clamp(draw * 1.6 - i * 0.08).toFixed(3)));
+      }
+      rig.style.setProperty("--rx", (56 - 22 * settle - p * 1.5).toFixed(2) + "deg");
+      rig.style.setProperty("--rz", (-32 + p * 3 + settle * 10).toFixed(2) + "deg");
       const cur = Math.min(N - 1, Math.floor(p));
       if (cur !== shown) {
         steps.forEach((s, i) => s.classList.toggle("on", i === cur));
@@ -105,19 +118,6 @@
       meter.style.setProperty("--m", clamp(p / N).toFixed(3));
       asm.classList.toggle("lit", p > N - 0.5);
     }, 0.1);
-  }
-
-  // Fascia dei settori: le due righe scorrono in versi opposti.
-  const band = document.querySelector("[data-band]");
-  if (band) {
-    band.classList.add("armed");
-    const [r1, r2] = band.querySelectorAll(".band-row");
-    add(band, (r) => clamp((vh() - r.top) / (vh() + r.height)), (k) => {
-      const w1 = Math.max(0, r1.scrollWidth - band.clientWidth + 32);
-      const w2 = Math.max(0, r2.scrollWidth - band.clientWidth + 32);
-      r1.style.setProperty("--x", (-k * w1).toFixed(1) + "px");
-      r2.style.setProperty("--x", (-(1 - k) * w2).toFixed(1) + "px");
-    });
   }
 
   // Sezioni che si aprono a tutto schermo entrando.
@@ -137,13 +137,15 @@
   const frame = () => {
     raf = 0;
     let moving = false;
-    for (const s of scenes) {
-      const t = s.target(s.el.getBoundingClientRect());
+    // Prima tutte le letture, poi tutte le scritture: così il browser non ricalcola il layout a metà.
+    const targets = scenes.map((s) => s.target(s.el.getBoundingClientRect()));
+    scenes.forEach((s, i) => {
+      const t = targets[i];
       if (s.cur === null) s.cur = t;
       else s.cur += (t - s.cur) * s.smooth;
       if (Math.abs(t - s.cur) < 0.0004) s.cur = t; else moving = true;
       s.apply(s.cur);
-    }
+    });
     if (moving) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };

@@ -35,7 +35,6 @@
   --chip-line: #3a4a66;
   --pin: #8b9ab3;
   --harness: #5ea2ff;
-  --band-stroke: rgba(234, 241, 255, 0.28);
   --shadow: rgba(0, 0, 0, 0.55);
   /* Colori del veicolo e dei cavi (richiesta del titolare: più colore) */
   --red: #ff3b47;
@@ -57,6 +56,9 @@
   --spec: #dde9ff;
   --tire: #05070b;
   --rim: #5a6b88;
+  --gnd-fill: rgba(31, 209, 193, 0.10);
+  --pwr-fill: rgba(255, 176, 32, 0.12);
+  --sheet: rgba(12, 26, 46, 0.6);
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
@@ -204,8 +206,6 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 .ingresso.ready .ingresso-hint { opacity: 1; }
 .ingresso.out { opacity: 0; pointer-events: none; }
 
-/* Scia del cursore */
-.trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
 /* Gioco "Accendi il LED" */
 .game { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 3vw, 28px); }
@@ -313,8 +313,19 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   transform: rotateX(var(--rx, 38deg)) rotateZ(var(--rz, -14deg)) scale(var(--sc, .9)); }
 .ly { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
   transform: translateZ(var(--z, 0px)); opacity: var(--a, 1); }
-.ly-0 { filter: drop-shadow(0 30px 40px var(--shadow)); }
+.ly { will-change: transform, opacity; backface-visibility: hidden; }
+/* Ombra a terra come livello a parte (niente filtri sugli strati che si muovono: più fluido). */
+.ly-shadow { inset: 6% 4%; width: auto; height: auto; border-radius: 30px; background: radial-gradient(ellipse at center, var(--shadow), transparent 70%); transform: translateZ(-60px) scale(1.08); }
+.st-4 { --z: -12px; } .st-3 { --z: -8px; } .st-2 { --z: -4px; }
 .ly-1 { --z: 1px; } .ly-2 { --z: 8px; } .ly-3 { --z: 10px; } .ly-4 { --z: 4px; } .ly-5 { --z: 12px; }
+.sheet { fill: var(--sheet); stroke: var(--chip-line); stroke-width: 2; }
+.st-2 .sheet { stroke: var(--teal); } .st-2 .pour { fill: var(--gnd-fill); stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.st-3 .sheet { stroke: var(--amber); } .st-3 .pour { fill: var(--pwr-fill); stroke: var(--amber); stroke-width: 1.5; }
+.st-4 .sheet { stroke: var(--blue-text); } .st-trace { fill: none; stroke: var(--blue-text); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.st-tag { font-family: var(--font); font-size: 17px; font-weight: 600; letter-spacing: .04em; fill: var(--muted); }
+.st-2 .st-tag { fill: var(--teal); } .st-3 .st-tag { fill: var(--amber); } .st-4 .st-tag { fill: var(--blue-text); } .ly-0 .st-tag { fill: var(--blue-text); }
+/* Livelli interni visibili solo mentre la scheda è "esplosa"; a scheda montata restano sotto. */
+.asm:not(.armed) .st-tag { display: none; }
 .pcb { fill: var(--pcb); stroke: var(--pcb-edge); stroke-width: 2; }
 .pcb-edge { fill: none; stroke: var(--grid); stroke-width: 1; }
 .hole { fill: var(--pcb-hole); stroke: var(--chip-line); stroke-width: 2; }
@@ -332,10 +343,11 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 .can-h { stroke: var(--blue); }
 .can-l { stroke: var(--blue-text); }
 .led { fill: var(--led-off); stroke: var(--chip-line); stroke-width: 2; }
-.led-halo { fill: var(--led-glow); opacity: 0; }
+.led-halo { fill: url(#led-glow); opacity: 0; }
+.glow-a { stop-color: var(--blue); stop-opacity: .75; } .glow-b { stop-color: var(--blue); stop-opacity: 0; }
 [data-asm].lit .led { fill: var(--led-on-blue-lit); stroke: var(--blue); }
-[data-asm].lit .led-halo { opacity: 1; filter: blur(8px); }
-[data-asm].lit .mcu { filter: drop-shadow(0 0 8px var(--led-glow)); }
+[data-asm].lit .led-halo { opacity: 1; }
+[data-asm].lit .mcu { stroke: var(--blue-text); stroke-width: 3; }
 
 /* Versione animata: sezione alta, scena fissa a schermo, un passo alla volta. */
 .asm.armed { height: calc(var(--steps, 5) * 85vh + 100vh); padding: 0; }
@@ -350,15 +362,36 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 
 /* Fascia con i settori che scorre in orizzontale */
 .band { overflow: clip; padding-block: clamp(40px, 6vw, 72px); }
-.band-row { list-style: none; margin: 8px 0 0; padding: 0 16px; display: flex; gap: .6em; white-space: nowrap; font-size: clamp(36px, 7.5vw, 104px); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; width: max-content; transform: translateX(var(--x, 0)); }
-.band-row li, .band-row span { display: inline-flex; align-items: center; gap: .6em; }
-.band-row li + li::before, .band-row span + span::before { content: ""; width: .22em; height: .22em; border-radius: 50%; background: var(--blue); box-shadow: 0 0 14px var(--led-glow); }
-.band:not(.armed) .band-row-2 { display: none; }
-.band-row-2 { color: transparent; -webkit-text-stroke: 1.5px var(--band-stroke); }
-@media (max-width: 860px) {
-  .band-row { flex-wrap: wrap; white-space: normal; width: auto; font-size: clamp(26px, 7vw, 40px); }
-  .band.armed .band-row { flex-wrap: nowrap; white-space: nowrap; width: max-content; }
+.band-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.band-nav { display: flex; gap: 8px; }
+.band-nav[hidden] { display: none; }
+.band-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.band-btn:hover, .band-btn:focus-visible { border-color: var(--blue); box-shadow: 0 0 12px -2px var(--led-glow); }
+.band-track { display: flex; width: max-content; margin-top: 8px; }
+.band-row { list-style: none; margin: 0; padding: 0; display: flex; white-space: nowrap; font-size: clamp(38px, 6.9vw, 95px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.band-row li { display: inline-flex; align-items: center; }
+/* Pallino prima di ogni voce, così il giro si ricollega senza stacchi. */
+.band-row li::before { content: ""; width: .2em; height: .2em; margin: 0 .55em; border-radius: 50%; background: var(--blue); box-shadow: 0 0 14px var(--led-glow); flex: none; }
+.band-row li:nth-child(even) { color: var(--blue-text); }
+/* Senza movimento: voci su più righe, nessuna copia. */
+.band-copy { display: none; }
+.band-track { flex-wrap: wrap; width: auto; padding-inline: 16px; }
+.band-row { flex-wrap: wrap; white-space: normal; row-gap: .2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .band-track { flex-wrap: nowrap; width: max-content; padding-inline: 0; animation: marquee var(--band-time, 125s) linear infinite; }
+  .band-row { flex-wrap: nowrap; white-space: nowrap; }
+  .band-copy { display: flex; }
+  .band:hover .band-track { animation-play-state: paused; }
+  /* Con JavaScript la fascia la muove lo script: si può trascinare e spostare con le frecce. */
+  .band.live .band-track { animation: none; will-change: transform; }
+  .band.live .band-view { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .band.live.dragging .band-view { cursor: grabbing; }
 }
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .band { --band-time: 70s; }
+  .band-btn { width: 40px; height: 40px; font-size: 24px; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Sezione che si apre a tutto schermo */
 .car-sec { background-color: var(--bg-alt); overflow-x: clip; }
@@ -410,7 +443,7 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   .board3d { order: -1; max-width: 520px; margin-inline: auto; }
   .asm.armed { height: calc(var(--steps, 5) * 70vh + 100vh); }
   .asm.armed .asm-sticky { align-items: flex-start; padding-top: calc(var(--hdr, 80px) + 12px); }
-  .asm.armed .board3d { width: min(100%, calc((100svh - var(--hdr, 80px)) * .36 * 600 / 380)); }
+  .asm.armed .board3d { width: min(100%, calc((100svh - var(--hdr, 80px)) * .3 * 600 / 380)); margin-top: 7svh; }
   .asm.armed .asm-copy .lead { display: none; }
   .asm.armed h2 { font-size: 22px; margin-bottom: 4px; }
   .asm.armed .asm-steps { margin-top: 12px; }
@@ -424,7 +457,7 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   [data-stagger].armed > :nth-child(3) { transition-delay: .2s; }
   [data-stagger].armed > :nth-child(4) { transition-delay: .3s; }
   .asm.armed .asm-step { transition: opacity .45s ease, transform .45s ease; }
-  .led, .led-halo, .mcu { transition: fill .4s ease, opacity .6s ease, filter .6s ease; }
+  .led, .led-halo { transition: fill .4s ease, opacity .6s ease; }
   .asm.armed .can { animation: flow 1.2s linear infinite; }
   .scroll-cue::before { animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
 }
