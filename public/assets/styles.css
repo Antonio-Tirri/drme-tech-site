@@ -49,6 +49,13 @@
   --paint: rgba(24, 119, 242, 0.16);
   --paint-end: rgba(255, 59, 71, 0.12);
   --car-hi: #4c6a99;
+  --car-wire: #7d9fd6;
+  --paint-base: #0c1730;
+  --paint-hi: #4f84dc;
+  --glass: #03060c;
+  --spec: #dde9ff;
+  --tire: #05070b;
+  --rim: #5a6b88;
   --gnd-fill: rgba(31, 209, 193, 0.10);
   --pwr-fill: rgba(255, 176, 32, 0.12);
   --sheet: rgba(12, 26, 46, 0.6);
@@ -166,38 +173,6 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   .block:hover, .block:focus-visible { transform: translateY(-4px); }
 }
 
-/* Veicolo con cablaggio che si accende allo scorrimento */
-.car-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.car-grid .car { max-width: 980px; justify-self: center; }
-.car { width: 100%; height: auto; display: block; }
-.car { overflow: visible; }
-.car-shape { fill: url(#car-paint); stroke: var(--car-hi); stroke-width: 2.5; stroke-linejoin: round; }
-.paint-a { stop-color: var(--paint); } .paint-b { stop-color: var(--paint-end); }
-.car-body { fill: none; stroke: var(--car-line); stroke-width: 2; }
-.car-body.accent { stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; opacity: .8; }
-.car-body.rim { stroke: var(--car-hi); }
-.wire { --c: var(--blue); fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 9; }
-.w-light { --c: var(--amber); } .w-tail { --c: var(--red); } .w-dash { --c: var(--teal); }
-.node { fill: var(--blue); }
-.car-label { fill: var(--muted); font-family: var(--font); font-size: 13px; letter-spacing: .04em; }
-/* Fari e luci posteriori: accesi di base, si accendono in sequenza con JavaScript. */
-.lamp-light { fill: none; stroke-width: 6; stroke-linecap: round; }
-.lamp-glow { fill: none; stroke-width: 16; stroke-linecap: round; filter: blur(6px); }
-.head .lamp-light { stroke: var(--headlight); } .head .lamp-glow { stroke: var(--head-glow); }
-.tail .lamp-light { stroke: var(--red); } .tail .lamp-glow { stroke: var(--red-glow); }
-.beam { fill: url(#car-beam); }
-.beam-a { stop-color: var(--beam); } .beam-b { stop-color: var(--beam-end); }
-/* Con JavaScript le parti partono spente e si accendono una alla volta (classe .lit). */
-[data-car].armed .wire { stroke: var(--wire-off); }
-[data-car].armed .node { fill: var(--wire-off); }
-[data-car].armed .wire.lit { stroke: var(--c); }
-[data-car].armed .node.lit { fill: var(--blue); filter: drop-shadow(0 0 6px var(--led-glow)); }
-[data-car].armed .lamp .lamp-light { stroke: var(--wire-off); }
-[data-car].armed .lamp .lamp-glow, [data-car].armed .lamp .beam { opacity: 0; }
-[data-car].armed .head.lit .lamp-light { stroke: var(--headlight); }
-[data-car].armed .tail.lit .lamp-light { stroke: var(--red); }
-[data-car].armed .lamp.lit .lamp-glow, [data-car].armed .lamp.lit .beam { opacity: 1; }
-
 /* Timeline del processo */
 .timeline { list-style: none; padding: 0; margin: 36px 0 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; position: relative; }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: 10px; right: 10px; top: 10px; height: 2px; background: var(--line); }
@@ -271,8 +246,6 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 @media (max-width: 860px) {
   .blocks { flex-direction: column; gap: 18px; }
   .block + .block::before { left: 28px; top: -19px; width: 2px; height: 18px; }
-  .car-grid { grid-template-columns: minmax(0, 1fr); }
-  .car-label { font-size: 22px; }
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .timeline::before, .timeline::after { left: 10px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
   .timeline::after { transform-origin: top; transform: scaleY(1); }
@@ -295,9 +268,6 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
   html { scroll-behavior: smooth; }
   .btn, .btn::before, .tile, .tile::after { transition: background-color .2s ease, box-shadow .25s ease, border-color .25s ease, transform .08s ease; }
   .block, .block p { transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease, max-height .4s ease, opacity .3s ease, margin .3s ease; }
-  [data-car].armed .wire, [data-car].armed .node, [data-car].armed .lamp * { transition: stroke .6s ease, fill .6s ease, opacity .5s ease; }
-  [data-car].armed .tail.lit .lamp-glow { animation: pulse 2.4s ease-in-out .6s infinite; }
-  [data-car].armed .wire.lit { animation: flow 1.1s linear infinite; }
   .timeline::after { transition: transform 1.8s ease; }
   .ingresso-hint { transition: opacity .8s ease; }
   .ingresso.ready .ingresso-hint { animation: blink 1.8s ease-in-out 1s infinite; }
@@ -424,7 +394,41 @@ footer img { width: 28px; height: 28px; border-radius: 6px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Sezione che si apre a tutto schermo */
-.car-sec { background-color: var(--bg-alt); }
+.car-sec { background-color: var(--bg-alt); overflow-x: clip; }
+/* Supercar 3D (supercar.js). Senza JavaScript: titolo e elenco dei componenti. */
+.car-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px; align-items: center; }
+.car-stage { position: relative; min-width: 0; }
+.car-view { display: none; position: relative; }
+.car-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.car-tags li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .03em; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.car-tags li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--blue)); box-shadow: 0 0 8px var(--c, var(--blue)); }
+.car-stage.drawn .car-view { display: block; aspect-ratio: 16 / 9; }
+.car-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.car-stage.drawn .car-tags { justify-content: center; margin-top: 8px; }
+.car-stage.drawn .car-tags li:not(.on) { color: var(--footer-text); border-color: var(--line); background: transparent; }
+.car-stage.drawn .car-tags li:not(.on)::before { background: var(--wire-off); box-shadow: none; }
+.car-stage.drawn .car-tags li.on { color: var(--ink); border-color: var(--c, var(--blue)); }
+.car-callout { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; opacity: 0; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--c, var(--blue)); box-shadow: 0 0 18px -4px var(--c, var(--blue));
+  transform: translate(calc(var(--x, 0px) + 18px), calc(var(--y, 0px) - 50%)); }
+.car-callout.left { transform: translate(calc(var(--x, 0px) - 100% - 18px), calc(var(--y, 0px) - 50%)); }
+.car-callout.on { opacity: 1; }
+.car-sec.armed { height: 300vh; padding: 0; }
+.car-sec.armed .car-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: clip; }
+.car-sec.armed .car-sticky > .wrap { width: 100%; }
+@media (max-width: 860px) {
+  .car-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .car-stage.drawn .car-view { aspect-ratio: 4 / 3; }
+  .car-callout { font-size: 13px; }
+  .car-sec.armed .car-sticky { align-items: flex-start; padding-top: calc(var(--hdr, 80px) + 12px); }
+  .car-sec.armed .car-copy .lead { display: none; }
+  .car-sec.armed h2 { font-size: 22px; margin-bottom: 4px; }
+  .car-tags li { font-size: 12px; padding: 4px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .car-tags li, .car-tags li::before { transition: color .4s ease, border-color .4s ease, background-color .4s ease; }
+  .car-callout { transition: opacity .35s ease; }
+}
 [data-reveal].armed { clip-path: inset(calc(var(--r, 0) * 7%) calc(var(--r, 0) * 5%) round calc(var(--r, 0) * 48px)); }
 
 /* Chiusura */
