@@ -90,7 +90,7 @@
     "scrollHint": "Scroll",
     "boardAlt": "Circuit board assembling layer by layer: traces, microcontroller, connectors, CAN bus and a lit LED",
     "finalEyebrow": "Your next project",
-    "finalTitle": "Let's power up your vehicle",
+    "finalTitle": "Let's power up your project",
     "finalText": "Tell us what you need: we reply with a first technical assessment and a timeline.",
     "finalGame": "Or try lighting an LED",
     "pcbLayers": {
@@ -98,7 +98,9 @@
       "gnd": "L2 · Ground",
       "pwr": "L3 · Power",
       "bottom": "L4 · Signals"
-    }
+    },
+    "bandPrev": "Previous sectors",
+    "bandNext": "Next sectors"
   },
   "servizi": {
     "title": "Services",
@@ -107,6 +109,10 @@
       {
         "title": "Electronic design",
         "text": "Custom boards for control units, switch panels, steering wheels, lighting modules and interfaces. Schematics, multilayer PCB layout, 3D models for mechanical integration, production files and prototype management."
+      },
+      {
+        "title": "Custom boards for industry and products",
+        "text": "Not just vehicles: we design custom boards for industrial machines and automation, and for electronic products such as wearables and sensors that capture and analyse motion data. From the idea to the prototype, up to small series."
       },
       {
         "title": "Embedded firmware",
@@ -178,6 +184,12 @@
       },
       {
         "name": "Special and electric vehicles"
+      },
+      {
+        "name": "Industry and automation"
+      },
+      {
+        "name": "Electronic products and smart devices"
       }
     ]
   },
